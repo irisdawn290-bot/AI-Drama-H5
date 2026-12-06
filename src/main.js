@@ -35,6 +35,7 @@ enhancement.textContent = `.hero-subtitle{position:relative;z-index:2;max-width:
 document.head.append(enhancement)
 const observer = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('is-visible')), { threshold: 0.16 })
 document.querySelectorAll('[data-reveal]').forEach((scene) => observer.observe(scene))
+document.querySelector('#opening').classList.add('is-visible')
 const progressBar = document.querySelector('#progressBar')
 const updateProgress = () => { const max = document.documentElement.scrollHeight - window.innerHeight; progressBar.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%` }
 window.addEventListener('scroll', updateProgress, { passive: true }); updateProgress()
