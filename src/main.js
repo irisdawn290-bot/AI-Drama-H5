@@ -65,9 +65,6 @@ firstPart.id = 'part-1'
 firstPart.dataset.reveal = ''
 firstPart.innerHTML = `<div class="section-label"><span>PART 01</span><span>观看现象 · 红果 AI 漫剧进入日常</span></div><div class="story-intro"><p class="kicker ink">第一部分：观看现象</p><h2>AI 漫剧为什么<br /><em>进入日常观看？</em></h2><p class="lede">先看问卷记录的观看频率与场景，再看行业热度。以下百分比来自项目组提供的问卷统计；有效样本量待补充，外部平台数据仍待核实。</p></div><div class="story-steps"><article class="story-step is-active" data-story-step="0"><span class="story-index">01</span><div><p class="kicker ink">行业热度</p><h3>红果的使用时长与日活变化</h3><p>原始策划涉及红果用户规模、使用时长同比变化等指标。统计时间、口径和来源尚未完成核验。</p><strong class="data-status">数据待核实</strong></div><div class="story-meter"><span style="--meter:28%"></span><b>—</b><small>外部数据待补充</small></div></article><article class="story-step" data-story-step="1"><span class="story-index">02</span><div><p class="kicker ink">观看频率</p><h3>谁在看 AI 漫剧？</h3><p>每周观看 4 次及以上占 14.29%，每周 1—3 次占 25%，每月 1—3 次占 25%，仅零星观看占 17.86%，从未观看占 17.86%。有效样本量待补充。</p><strong class="data-status">问卷统计</strong></div><div class="profile-dots"><i></i><i></i><i></i><i></i><small>样本量待补充</small></div></article><article class="story-step" data-story-step="2"><span class="story-index">03</span><div><p class="kicker ink">观看场景</p><h3>刷到就看，还是在碎片时间看？</h3><p>无固定场景、刷到就看占 64.29%；通勤排队等碎片时间和睡前放松场景各占 50%。有效样本量待补充。</p><div class="genre-switcher" role="group" aria-label="短剧类型"><button class="genre-chip is-selected" type="button" data-genre="古装">古装</button><button class="genre-chip" type="button" data-genre="都市爱情">都市爱情</button><button class="genre-chip" type="button" data-genre="悬疑">悬疑</button><button class="genre-chip" type="button" data-genre="奇幻">奇幻</button></div><div class="genre-result" id="genreResult">古装：正式问卷类型偏好数据待补充</div></div></article><article class="story-step" data-story-step="3"><span class="story-index">04</span><div><p class="kicker ink">类型偏好与习惯</p><h3>短集、连播与“再看一集”</h3><p>不同类型的偏好比例、连续观看原因和人均每日时长，需要与问卷原始数据和可靠平台资料逐项核对。</p><strong class="data-status">类型与时长待核实</strong></div><div class="story-reveal-line"><span>滑动后揭示</span><b>→</b></div></article></div><nav class="story-nav" aria-label="第一部分阅读进度"><button class="is-active" data-story-nav="0" type="button">01</button><button data-story-nav="1" type="button">02</button><button data-story-nav="2" type="button">03</button><button data-story-nav="3" type="button">04</button></nav></section>`
 document.querySelector('.chapter-intro')?.after(firstPart)
-const revealFallback = () => document.querySelectorAll('[data-reveal]').forEach((scene) => { scene.classList.add('is-visible'); scene.style.opacity = '1'; scene.style.transform = 'none' })
-window.addEventListener('error', revealFallback)
-window.addEventListener('unhandledrejection', revealFallback)
 
 // 新闻结构与问卷呈现：只替换文字和数据，不改变既有交互或视觉结构。
 const setText = (selector, value) => { const node = document.querySelector(selector); if (!node) return; if (node.matches('.source-chip')) { const dot = node.querySelector('.source-dot'); node.textContent = ''; if (dot) node.append(dot); node.append(document.createTextNode(value)); } else node.textContent = value }
@@ -91,12 +88,6 @@ const evidenceCards = document.querySelectorAll('.evidence-grid article')
 if (evidenceCards[0]) { evidenceCards[0].querySelector('.kicker').textContent = '观看记忆'; evidenceCards[0].querySelector('h3').textContent = '观看之后，我们记住了什么？'; evidenceCards[0].querySelector('p:last-child').textContent = '39.29% 记得核心反转和爽点，但细节容易模糊；35.71% 只留下情绪感受，很快忘记大部分剧情细节；17.86% 看完后很难回忆人物，只记得当时的情绪；7.14% 能完整复述主线、人物关系和关键伏笔。' }
 if (evidenceCards[1]) { evidenceCards[1].querySelector('.kicker').textContent = '同质化与技术缺陷'; evidenceCards[1].querySelector('h3').textContent = 'AI 生成带来了哪些观看障碍？'; evidenceCards[1].querySelector('p:last-child').textContent = '53.57% 认为模板化、套路化是行业普遍问题；67.86% 提到表情僵硬、动作违和和 AI 感；50% 提到透视或人物绘制 Bug；42.86% 提到 AI 配音语调平直；35.71% 认为剧情为爽感强行闭环；28.57% 提到广告或弹窗打断节奏；25% 认为分镜粗糙、衔接生硬。' }
 if (evidenceCards[2]) { evidenceCards[2].querySelector('.kicker').textContent = '行业态度与边界'; evidenceCards[2].querySelector('h3').textContent = '效率提高之后，创作边界在哪里？'; evidenceCards[2].querySelector('p:last-child').textContent = '42.86% 看好 AI 漫剧，42.86% 持中立态度，3.57% 不太看好，10.71% 没有持续关注意愿。67.86% 希望完善版权审核和授权机制，67.86% 希望提升画面、配音与动作质量；50% 希望鼓励原创、减少流水线剧本，50% 希望约束低俗和价值观偏颇内容，28.57% 赞成建立内容分级。' }
-const memoryData = [['核心反转和爽点', 39.29], ['只留下情绪感受', 35.71], ['只记得当时情绪', 17.86], ['完整复述主线与伏笔', 7.14]]
-const defectData = [['表情、动作与 AI 感', 67.86], ['透视与人物绘制 Bug', 50], ['AI 配音缺少起伏', 42.86], ['剧情强行闭环', 35.71], ['广告或弹窗打断', 28.57], ['分镜与衔接生硬', 25]]
-const attitudeData = [['看好发展', 42.86], ['持中立态度', 42.86], ['不太看好', 3.57], ['没有持续关注意愿', 10.71]]
-if (evidenceCards[0]) evidenceCards[0].insertAdjacentHTML('beforeend', makeDonut(memoryData, '记忆'))
-if (evidenceCards[1]) evidenceCards[1].insertAdjacentHTML('beforeend', `<p class="survey-lead">在本次调查中，受访者主要提到：</p>${makeBars(defectData)}`)
-if (evidenceCards[2]) evidenceCards[2].insertAdjacentHTML('beforeend', `<p class="survey-lead">行业态度：</p>${makeDonut(attitudeData, '态度')}<p class="survey-lead">需要改进：</p><p class="improvement-copy">完善版权审核和网文 IP 授权 67.86%；提升画面、配音、动作质量 67.86%；鼓励原创、减少模板化 50%；约束低俗、狗血和价值观偏颇内容 50%。</p>`)
 setText('.pulse .section-label span:first-child', '观看现象')
 setText('.pulse .section-label span:last-child', '观看频率结构 · 项目组问卷统计')
 setText('.pulse .pulse-layout .kicker', '问卷中的观看频率')
@@ -112,7 +103,6 @@ setText('.chapter-nav span:nth-child(1)', '01 观看现象')
 setText('.chapter-nav span:nth-child(2)', '02 生产逻辑')
 setText('.chapter-nav span:nth-child(3)', '03 观看之后')
 setText('.footer span:last-child', 'AI 漫剧融合新闻 H5')
-const chartColors = ['#cf3149', '#7e2741', '#b86a78', '#d8a0a8', '#6a3b4d', '#e0c0a1']
 
 // 根据反馈移除会造成误解的重复区块、比较占位区块和采访占位页；不改变主视觉与已有交互逻辑。
 document.querySelector('.signals')?.remove()
@@ -133,56 +123,6 @@ setText('.first-part-story .story-step[data-story-step="2"] p:not(.kicker)', '�
 setText('.first-part-story .story-step[data-story-step="2"] .genre-result', '逆袭爽文 64.29% · 都市职场 60.71% · 古风言情 53.57% · 悬疑探案 42.86% · 玄幻奇幻 32.14% · 家庭伦理 10.71%')
 setText('.first-part-story .story-step[data-story-step="3"] .data-status', '题材偏好统计')
 document.querySelectorAll('.evidence-grid article').forEach((card, index) => { card.dataset.reveal = ''; card.style.transitionDelay = `${index * 120}ms` })
-
-// 新闻阅读顺序：第一部分四个信息节点，第二部分生产方式，第三部分观看之后。
-function makeDonut (segments, centerLabel) {
-  const total = segments.reduce((sum, item) => sum + item[1], 0)
-  let cursor = 0
-  const stops = segments.map((item, index) => { const start = cursor; cursor += item[1] / total * 100; return `${chartColors[index % chartColors.length]} ${start}% ${cursor}%` }).join(', ')
-  return `<div class="donut-wrap"><div class="donut-chart" style="background:conic-gradient(${stops})"><span>${centerLabel}</span></div><div class="chart-legend">${segments.map((item, index) => `<span><i style="background:${chartColors[index % chartColors.length]}"></i>${item[0]} · ${item[1]}%</span>`).join('')}</div></div>`
-}
-function makeBars (segments) { return `<div class="bar-chart">${segments.map((item, index) => `<div class="bar-row"><span>${item[0]}</span><div><i style="width:${item[1]}%;background:${chartColors[index % chartColors.length]}"></i></div><b>${item[1]}%</b></div>`).join('')}</div>` }
-const frequencyData = [['每周 4 次及以上', 14.29], ['每周 1—3 次', 25], ['每月 1—3 次', 25], ['仅零星观看过', 17.86], ['从未观看过', 17.86]]
-const sceneData = [['刷到就看', 64.29], ['通勤、排队等碎片时间', 50], ['睡前放松', 50], ['学习、工作间隙摸鱼解压', 32.14], ['专门留出时间连续追更', 14.29], ['和朋友家人一起观看、讨论剧情', 7.14]]
-const topicData = [['逆袭爽文类', 64.29], ['现代都市、职场、豪门恩怨', 60.71], ['古风言情、古言权谋', 53.57], ['悬疑、复仇、探案', 42.86], ['玄幻、修仙、奇幻', 32.14], ['家庭伦理、婆媳亲子', 10.71]]
-const firstSteps = [...document.querySelectorAll('.first-part-story .story-step')]
-document.querySelector('.chapter-stamp')?.remove()
-if (firstSteps[0]) {
-  firstSteps[0].querySelector('.story-index').textContent = '观看频率'
-  firstSteps[0].querySelector('.kicker').textContent = '谁在看 AI 漫剧？'
-  firstSteps[0].querySelector('h3').textContent = '观看频率如何分布？'
-  firstSteps[0].querySelector('p:not(.kicker)').textContent = '本次问卷显示，观看频率从高频到零星都有分布。以下数据只反映 28 位受访者的观看情况。'
-  firstSteps[0].querySelector('.story-meter').innerHTML = makeDonut(frequencyData, '28份')
-}
-if (firstSteps[1]) {
-  firstSteps[1].querySelector('.story-index').textContent = '观看场景'
-  firstSteps[1].querySelector('.kicker').textContent = '刷到就看，还是在碎片时间看？'
-  firstSteps[1].querySelector('h3').textContent = '观看场景进入日常'
-  firstSteps[1].querySelector('p:not(.kicker)').textContent = '无固定场景、刷到就看占 64.29%；通勤排队等碎片时间和睡前放松各占 50%。'
-  firstSteps[1].querySelector('.profile-dots').outerHTML = makeBars(sceneData)
-}
-if (firstSteps[2]) {
-  firstSteps[2].querySelector('.story-index').textContent = '题材偏好'
-  firstSteps[2].querySelector('.kicker').textContent = '观众更容易被什么类型吸引？'
-  firstSteps[2].querySelector('h3').textContent = '爽点之外，什么题材更容易被看见？'
-  firstSteps[2].querySelector('p:not(.kicker)').textContent = '逆袭爽文、现代都市和古风言情位居前列；不同题材的偏好比例来自本次问卷。'
-  firstSteps[2].querySelector('.genre-switcher')?.remove()
-  firstSteps[2].querySelector('.genre-result').outerHTML = makeBars(topicData)
-}
-if (firstSteps[3]) {
-  firstSteps[3].querySelector('.story-index').textContent = '连续观看'
-  firstSteps[3].querySelector('.kicker').textContent = '为什么看完一集，还会继续点开下一集？'
-  firstSteps[3].querySelector('h3').textContent = '短集、连播与“再看一集”'
-  firstSteps[3].querySelector('p:not(.kicker)').textContent = '短集内容降低开始观看的门槛；连续播放减少主动选择；反转、爽点和悬念推动继续观看。本次问卷只能说明受访者的观看体验，不能直接证明 AI 漫剧造成了注意力损害。'
-  firstSteps[3].querySelector('.data-status').textContent = '观看行为说明'
-  firstSteps[3].querySelector('.story-reveal-line').textContent = '滑动继续阅读 →'
-}
-const firstSource = document.createElement('p')
-firstSource.className = 'source-chip survey-source'
-firstSource.innerHTML = `<span class="source-dot"></span>${MOCK_DATA.source}`
-document.querySelector('.first-part-story .story-intro')?.append(firstSource)
-document.querySelector('.pulse')?.remove()
-document.querySelector('.time-tool')?.remove()
 
 const enhancement = document.createElement('style')
 enhancement.textContent = `.hero-subtitle{position:relative;z-index:8;max-width:650px;margin:1.8rem 0 0;color:var(--paper);font:1.25rem/1.6 var(--serif);letter-spacing:.04em}.top-note{color:#fff;font:.62rem var(--mono);letter-spacing:.08em}.poster-frame{display:none}.opening-copy{max-width:780px;margin-right:0;z-index:8}.cover-wall{position:absolute;inset:0;z-index:2;perspective:1200px;overflow:hidden;touch-action:pan-y}.cover-card{position:absolute;left:50%;top:51%;width:clamp(112px,12vw,176px);height:clamp(210px,30vh,320px);border:1px solid rgba(241,234,220,.35);color:var(--paper);padding:1rem .8rem;text-align:left;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(155deg,#731d36,#180b12 68%);box-shadow:0 18px 40px #0008;transform:translate(-50%,-50%) translateX(var(--x)) translateZ(var(--z)) rotateY(var(--ry)) rotateZ(var(--rz));transition:filter .35s,opacity .35s,transform .35s;cursor:grab;user-select:none}.cover-card:before{content:'';position:absolute;inset:13% 12% 25%;background:radial-gradient(circle at 58% 28%,#cf3149aa,transparent 28%),linear-gradient(160deg,#d3a07a33,#12080d 72%);mix-blend-mode:screen}.cover-card span,.cover-card strong,.cover-card i{position:relative;z-index:1}.cover-card span{font:.55rem var(--mono);letter-spacing:.08em}.cover-card strong{font:600 1.15rem/1.1 var(--serif);letter-spacing:-.05em}.cover-card i{font:.5rem var(--mono);font-style:normal;color:#f1eadcaa}.cover-card.is-active{filter:none;opacity:1;transform:translate(-50%,-50%) translateX(var(--x)) translateZ(180px) rotateY(0deg) rotateZ(0deg);border-color:var(--red);box-shadow:0 22px 70px #cf314955}.cover-card:not(.is-active){filter:saturate(.55) brightness(.5);opacity:.68}.cover-card.cover-a{--x:-42vw;--z:-260px;--ry:28deg;--rz:-8deg}.cover-card.cover-b{--x:-29vw;--z:-120px;--ry:20deg;--rz:-5deg}.cover-card.cover-c{--x:-16vw;--z:-40px;--ry:11deg;--rz:-2deg}.cover-card.cover-d{--x:0vw;--z:180px;--ry:0deg;--rz:0deg}.cover-card.cover-e{--x:16vw;--z:-40px;--ry:-11deg;--rz:2deg}.cover-card.cover-f{--x:29vw;--z:-120px;--ry:-20deg;--rz:5deg}.cover-card.cover-g{--x:42vw;--z:-260px;--ry:-28deg;--rz:8deg}.cover-card.cover-h{--x:-49vw;--z:-360px;--ry:35deg;--rz:-11deg}.cover-card.cover-i{--x:49vw;--z:-360px;--ry:-35deg;--rz:11deg}.time-tool{min-height:auto;padding:7rem 8vw 8rem}.time-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:9vw;max-width:1100px;margin:8vh auto 0;align-items:center}.time-grid h2{font-size:clamp(3rem,7vw,7rem)}.time-note{max-width:420px;color:var(--dim);font:.78rem/1.8 var(--mono)}.time-controls label{display:grid;gap:.75rem;margin:1.5rem 0;color:var(--paper);font:.8rem var(--mono)}.time-controls output{color:var(--red);font-size:1.5rem}.time-controls input{width:100%;accent-color:var(--red)}.time-results{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:2.5rem;background:var(--line)}.time-results>div{min-height:130px;padding:1.2rem;background:rgba(22,12,17,.45);display:flex;flex-direction:column;justify-content:space-between}.time-results strong{font:600 clamp(2rem,4vw,4rem) var(--serif);color:var(--paper)}.time-results span{color:var(--dim);font:.58rem var(--mono)}.time-results .day-result{grid-column:1/-1;min-height:90px}.time-results .day-result strong{color:var(--red)}@keyframes scan{0%{transform:translateY(-20px);opacity:0}25%,75%{opacity:1}100%{transform:translateY(130px);opacity:0}}@media(max-width:720px){.cover-wall{inset:10% 0 20%;perspective:none}.cover-card{top:52%;width:118px;height:220px}.cover-card.cover-a{--x:-245px;--z:0px;--ry:0deg;--rz:-8deg}.cover-card.cover-b{--x:-122px;--z:0px;--ry:0deg;--rz:-4deg}.cover-card.cover-c{--x:0px;--z:120px;--ry:0deg;--rz:0deg}.cover-card.cover-d{--x:122px;--z:0px;--ry:0deg;--rz:4deg}.cover-card.cover-e{--x:245px;--z:0px;--ry:0deg;--rz:8deg}.cover-card.cover-f,.cover-card.cover-g,.cover-card.cover-h,.cover-card.cover-i{display:none}.opening-copy{width:82vw;margin-top:-20vh}.hero-subtitle{font-size:1rem}.time-grid{display:block;margin-top:6vh}.time-results{grid-template-columns:1fr 1fr}.time-results>div{min-height:105px}.time-results>div:nth-child(3){grid-column:1/-1}.time-results .day-result{grid-column:1/-1}.top-note{display:none}}`
@@ -226,7 +166,7 @@ const clarityStyle = document.createElement('style')
 clarityStyle.textContent = `.opening .cover-card{opacity:.96;filter:saturate(1.12) contrast(1.12) brightness(1.02);backface-visibility:hidden}.opening .cover-card.is-active{opacity:1;filter:saturate(1.25) contrast(1.16) brightness(1.16);box-shadow:0 24px 78px #cf314977}.opening.is-launching .cover-card{opacity:.12;filter:blur(1px) brightness(.8)}@media(min-width:721px){.opening .cover-card{width:clamp(130px,13vw,200px);height:clamp(230px,32vh,340px)}}${clarityRules}`
 document.head.append(clarityStyle)
 const readabilityStyle = document.createElement('style')
-readabilityStyle.textContent = `.opening:before{background:radial-gradient(ellipse at center,rgba(18,8,13,.68) 0 22%,rgba(18,8,13,.38) 43%,rgba(18,8,13,.08) 70%,transparent 86%),linear-gradient(90deg,rgba(18,8,13,.18),transparent 28%,transparent 72%,rgba(18,8,13,.18))}.opening{background:radial-gradient(circle at 58% 44%,rgba(145,36,61,.82),transparent 34%),linear-gradient(125deg,#26121b 0%,#641d31 55%,#241019 100%)}.opening-copy h1,.opening-copy .hero-subtitle,.opening-copy .dek{ text-shadow:0 3px 22px rgba(0,0,0,.45)}.opening .cover-card{filter:saturate(1.18) contrast(1.12) brightness(1.16);opacity:1}.opening .cover-card.is-active{filter:saturate(1.28) contrast(1.18) brightness(1.24)}.comparison-summary{margin:0;color:#5a4f4c;font:1rem/1.9 var(--serif)}.survey-source{display:flex;margin-top:1.2rem;max-width:720px}.donut-wrap{display:grid;grid-template-columns:minmax(130px,180px) 1fr;gap:1.2rem;align-items:center;margin-top:1.4rem}.donut-chart{width:clamp(130px,16vw,190px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center}.donut-chart:after{content:'';position:absolute}.donut-chart span{display:grid;place-items:center;width:58%;height:58%;border-radius:50%;background:var(--paper);color:var(--wine);font:.7rem var(--mono);text-align:center}.chart-legend{display:grid;gap:.45rem;color:#786b66;font:.62rem/1.4 var(--mono)}.chart-legend span{display:flex;align-items:center;gap:.4rem}.chart-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}.bar-chart{display:grid;gap:.55rem;margin-top:1.2rem}.bar-row{display:grid;grid-template-columns:minmax(125px,1fr) 1.5fr 3.5rem;gap:.6rem;align-items:center;color:#786b66;font:.58rem/1.2 var(--mono)}.bar-row>div{height:7px;background:rgba(22,12,17,.12);overflow:hidden}.bar-row i{display:block;height:100%;border-radius:0 4px 4px 0}.bar-row b{color:var(--red);font:.65rem var(--mono);text-align:right}.evidence-grid article[data-reveal]{opacity:.12;transform:translateY(26px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s}.evidence-grid article[data-reveal].is-visible{opacity:1;transform:translateY(0)}.evidence-grid article[data-reveal].is-visible:hover,.evidence-grid article[data-reveal].is-visible:focus-within{background:rgba(207,49,73,.1);border-color:rgba(207,49,73,.7)}.evidence-grid .donut-wrap{grid-template-columns:120px 1fr}.evidence-grid .donut-chart{width:120px}.survey-lead{margin:.9rem 0 .2rem!important;color:var(--red)!important;font:.65rem var(--mono)!important}.improvement-copy{font:.7rem/1.7 var(--mono)!important}@media(max-width:720px){.donut-wrap{grid-template-columns:120px 1fr}.donut-chart{width:120px}.bar-row{grid-template-columns:1fr 1.15fr 3.2rem;font-size:.54rem}.evidence-grid .donut-wrap{grid-template-columns:105px 1fr}.evidence-grid .donut-chart{width:105px}}@media(prefers-reduced-motion:reduce){.evidence-grid article[data-reveal]{transition-duration:.01ms!important}}`
+readabilityStyle.textContent = `.opening:before{background:radial-gradient(ellipse at center,rgba(18,8,13,.68) 0 22%,rgba(18,8,13,.38) 43%,rgba(18,8,13,.08) 70%,transparent 86%),linear-gradient(90deg,rgba(18,8,13,.18),transparent 28%,transparent 72%,rgba(18,8,13,.18))}.opening{background:radial-gradient(circle at 58% 44%,rgba(145,36,61,.82),transparent 34%),linear-gradient(125deg,#26121b 0%,#641d31 55%,#241019 100%)}.opening-copy h1,.opening-copy .hero-subtitle,.opening-copy .dek{ text-shadow:0 3px 22px rgba(0,0,0,.45)}.opening .cover-card{filter:saturate(1.18) contrast(1.12) brightness(1.16);opacity:1}.opening .cover-card.is-active{filter:saturate(1.28) contrast(1.18) brightness(1.24)}.comparison-summary{margin:0;color:#5a4f4c;font:1rem/1.9 var(--serif)}.evidence-grid article[data-reveal]{opacity:.12;transform:translateY(26px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s}.evidence-grid article[data-reveal].is-visible{opacity:1;transform:translateY(0)}.evidence-grid article[data-reveal].is-visible:hover,.evidence-grid article[data-reveal].is-visible:focus-within{background:rgba(207,49,73,.1);border-color:rgba(207,49,73,.7)}@media(prefers-reduced-motion:reduce){.evidence-grid article[data-reveal]{transition-duration:.01ms!important}}`
 document.head.append(readabilityStyle)
 const observer = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('is-visible')), { threshold: 0.16 })
 document.querySelectorAll('[data-reveal]').forEach((scene) => observer.observe(scene))
@@ -280,7 +220,7 @@ startJourney?.addEventListener('click', () => {
 const hoursRange = document.querySelector('#hoursRange')
 const daysRange = document.querySelector('#daysRange')
 const updateTime = () => { const hours = Number(hoursRange.value); const days = Number(daysRange.value); const weekly = hours * days; const monthly = weekly * 4.3; const yearly = weekly * 52; document.querySelector('#hoursOutput').value = hours.toFixed(1); document.querySelector('#daysOutput').value = days; document.querySelector('#weeklyHours').textContent = weekly.toFixed(1); document.querySelector('#monthlyHours').textContent = monthly.toFixed(1); document.querySelector('#yearlyHours').textContent = yearly.toFixed(1); document.querySelector('#yearlyDays').textContent = (yearly / 24).toFixed(1) }
-if (hoursRange && daysRange) { hoursRange.addEventListener('input', updateTime); daysRange.addEventListener('input', updateTime); updateTime() }
+hoursRange.addEventListener('input', updateTime); daysRange.addEventListener('input', updateTime); updateTime()
 const industryNodes = [...document.querySelectorAll('.industry-node')]
 const industryDetail = document.querySelector('#industryDetail')
 const industryStep = document.querySelector('#industryStep')
