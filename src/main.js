@@ -277,7 +277,7 @@ startJourney?.addEventListener('click', () => {
 const hoursRange = document.querySelector('#hoursRange')
 const daysRange = document.querySelector('#daysRange')
 const updateTime = () => { const hours = Number(hoursRange.value); const days = Number(daysRange.value); const weekly = hours * days; const monthly = weekly * 4.3; const yearly = weekly * 52; document.querySelector('#hoursOutput').value = hours.toFixed(1); document.querySelector('#daysOutput').value = days; document.querySelector('#weeklyHours').textContent = weekly.toFixed(1); document.querySelector('#monthlyHours').textContent = monthly.toFixed(1); document.querySelector('#yearlyHours').textContent = yearly.toFixed(1); document.querySelector('#yearlyDays').textContent = (yearly / 24).toFixed(1) }
-hoursRange.addEventListener('input', updateTime); daysRange.addEventListener('input', updateTime); updateTime()
+if (hoursRange && daysRange) { hoursRange.addEventListener('input', updateTime); daysRange.addEventListener('input', updateTime); updateTime() }
 const industryNodes = [...document.querySelectorAll('.industry-node')]
 const industryDetail = document.querySelector('#industryDetail')
 const industryStep = document.querySelector('#industryStep')
