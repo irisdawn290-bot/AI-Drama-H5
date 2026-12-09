@@ -109,6 +109,7 @@ setText('.chapter-nav span:nth-child(1)', '01 观看现象')
 setText('.chapter-nav span:nth-child(2)', '02 生产逻辑')
 setText('.chapter-nav span:nth-child(3)', '03 观看之后')
 setText('.footer span:last-child', 'AI 漫剧融合新闻 H5')
+const chartColors = ['#cf3149', '#7e2741', '#b86a78', '#d8a0a8', '#6a3b4d', '#e0c0a1']
 
 // 根据反馈移除会造成误解的重复区块、比较占位区块和采访占位页；不改变主视觉与已有交互逻辑。
 document.querySelector('.signals')?.remove()
@@ -131,14 +132,13 @@ setText('.first-part-story .story-step[data-story-step="3"] .data-status', '题�
 document.querySelectorAll('.evidence-grid article').forEach((card, index) => { card.dataset.reveal = ''; card.style.transitionDelay = `${index * 120}ms` })
 
 // 新闻阅读顺序：第一部分四个信息节点，第二部分生产方式，第三部分观看之后。
-const chartColors = ['#cf3149', '#7e2741', '#b86a78', '#d8a0a8', '#6a3b4d', '#e0c0a1']
-const makeDonut = (segments, centerLabel) => {
+function makeDonut (segments, centerLabel) {
   const total = segments.reduce((sum, item) => sum + item[1], 0)
   let cursor = 0
   const stops = segments.map((item, index) => { const start = cursor; cursor += item[1] / total * 100; return `${chartColors[index % chartColors.length]} ${start}% ${cursor}%` }).join(', ')
   return `<div class="donut-wrap"><div class="donut-chart" style="background:conic-gradient(${stops})"><span>${centerLabel}</span></div><div class="chart-legend">${segments.map((item, index) => `<span><i style="background:${chartColors[index % chartColors.length]}"></i>${item[0]} · ${item[1]}%</span>`).join('')}</div></div>`
 }
-const makeBars = (segments) => `<div class="bar-chart">${segments.map((item, index) => `<div class="bar-row"><span>${item[0]}</span><div><i style="width:${item[1]}%;background:${chartColors[index % chartColors.length]}"></i></div><b>${item[1]}%</b></div>`).join('')}</div>`
+function makeBars (segments) { return `<div class="bar-chart">${segments.map((item, index) => `<div class="bar-row"><span>${item[0]}</span><div><i style="width:${item[1]}%;background:${chartColors[index % chartColors.length]}"></i></div><b>${item[1]}%</b></div>`).join('')}</div>` }
 const frequencyData = [['每周 4 次及以上', 14.29], ['每周 1—3 次', 25], ['每月 1—3 次', 25], ['仅零星观看过', 17.86], ['从未观看过', 17.86]]
 const sceneData = [['刷到就看', 64.29], ['通勤、排队等碎片时间', 50], ['睡前放松', 50], ['学习、工作间隙摸鱼解压', 32.14], ['专门留出时间连续追更', 14.29], ['和朋友家人一起观看、讨论剧情', 7.14]]
 const topicData = [['逆袭爽文类', 64.29], ['现代都市、职场、豪门恩怨', 60.71], ['古风言情、古言权谋', 53.57], ['悬疑、复仇、探案', 42.86], ['玄幻、修仙、奇幻', 32.14], ['家庭伦理、婆媳亲子', 10.71]]
