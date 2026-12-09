@@ -7,22 +7,22 @@ const MOCK_DATA = {
   intro: '当一集几分钟的 AI 漫剧在夜里接连播放，快乐像一枚被精准投递的糖果。我们追踪的不是某一部作品，而是观看如何变成习惯：被什么吸引、停留多久、又为什么继续点下去。',
   cards: [
     ['01 / 进入日常', '刷到就看', '问卷显示，64.29% 的受访者没有固定观看场景，通常是在信息流中刷到后观看。'],
-    ['02 / 碎片时间', '通勤与睡前', '通勤、排队等碎片时间和睡前放松场景各占 50%；样本量：待补充。'],
+    ['02 / 碎片时间', '通勤与睡前', '通勤、排队等碎片时间和睡前放松场景各占 50%；数据来自项目组问卷。'],
     ['03 / 观看频率', '从偶尔到持续', '每周观看 4 次及以上占 14.29%，每周 1—3 次占 25%；每月 1—3 次占 25%。']
   ],
   metrics: [
-    ['每周 4 次及以上', '高频观看', '问卷统计 · 有效样本量待补充', '14.29%'],
-    ['每周 1—3 次', '稳定观看', '问卷统计 · 有效样本量待补充', '25%'],
-    ['每月 1—3 次', '低频观看', '问卷统计 · 有效样本量待补充', '25%'],
-    ['仅零星观看', '偶尔观看', '问卷统计 · 有效样本量待补充', '17.86%'],
-    ['从未观看红果 AI 漫剧', '尚未进入', '问卷统计 · 有效样本量待补充', '17.86%']
+    ['每周 4 次及以上', '高频观看', '项目组问卷统计', '14.29%'],
+    ['每周 1—3 次', '稳定观看', '项目组问卷统计', '25%'],
+    ['每月 1—3 次', '低频观看', '项目组问卷统计', '25%'],
+    ['仅零星观看', '偶尔观看', '项目组问卷统计', '17.86%'],
+    ['从未观看红果 AI 漫剧', '尚未进入', '项目组问卷统计', '17.86%']
   ],
   industry: [
-    ['网文 IP', '故事来源', '网络文学 IP 进入改编池；具体授权关系、改编数量与番茄小说样本：待补充。'],
-    ['剧本加工', '节奏重写', '长叙事被拆成短集、冲突和悬念；具体编剧流程、周期和人力：待补充。'],
-    ['AI 生成', '画面生产', '角色、场景、镜头和配音进入生成与人工筛选流程；工具链和人工介入比例：待补充。'],
-    ['后期制作', '声音与质量', '字幕、剪辑、配乐、配音和 Bug 修正共同影响成片质量；团队工时：待补充。'],
-    ['平台分发', '推荐与回流', '平台承担上线、推荐和反馈回流；投流规则、分发数据与创作者访谈：待补充。']
+    ['网文 IP', '故事来源', '网络文学 IP 进入改编池；授权关系、改编数量与番茄小说样本需回到原始资料核对。'],
+    ['剧本加工', '节奏重写', '长叙事被拆成短集、冲突和悬念；编剧流程、周期和人力需以制作方资料核对。'],
+    ['AI 生成', '画面生产', '角色、场景、镜头和配音进入生成与人工筛选流程；工具链和人工介入比例需以项目记录核对。'],
+    ['后期制作', '声音与质量', '字幕、剪辑、配乐、配音和 Bug 修正共同影响成片质量；团队工时需以制作记录核对。'],
+    ['平台分发', '推荐与回流', '平台承担上线、推荐和反馈回流；投流规则、分发数据与创作者访谈需回到公开资料核对。']
   ],
   comparison: [
     ['制作方式', '真人拍摄 + 现场调度', '生成式画面 + 人工筛选与后期', '待补充：需采访制片人与制作团队'],
@@ -39,7 +39,7 @@ const MOCK_DATA = {
     ['虚构占位 19', '落雪之后', '家庭伦理'], ['虚构占位 20', '霓虹证词', '悬疑'], ['虚构占位 21', '长安新梦', '古装'],
     ['虚构占位 22', '她从雾中来', '奇幻'], ['虚构占位 23', '反转人生', '逆袭'], ['虚构占位 24', '心动倒计时', '都市爱情']
   ],
-  source: '资料说明：百分比来自项目组提供的问卷统计；有效样本量、原始问卷和外部行业数据口径待补充或核验。'
+  source: '资料说明：百分比来自项目组提供的问卷统计；样本口径见原始问卷，外部行业数据需逐项核验。'
 }
 
 const app = document.querySelector('#app')
@@ -68,34 +68,45 @@ document.querySelector('.chapter-intro')?.after(firstPart)
 
 // 新闻结构与问卷呈现：只替换文字和数据，不改变既有交互或视觉结构。
 const setText = (selector, value) => { const node = document.querySelector(selector); if (!node) return; if (node.matches('.source-chip')) { const dot = node.querySelector('.source-dot'); node.textContent = ''; if (dot) node.append(dot); node.append(document.createTextNode(value)); } else node.textContent = value }
-setText('.industry .section-label span:first-child', 'PART 02 · 生产逻辑')
-setText('.industry .section-label span:last-child', '从网文 IP 到平台分发 · 事实待补充')
+setText('.industry .section-label span:first-child', '第二部分 · 生产逻辑')
+setText('.industry .section-label span:last-child', '从网文 IP 到平台分发')
 setText('.industry .industry-copy .kicker', '第二部分：生产逻辑')
 setText('.industry .industry-copy h2', '从网文 IP 到平台分发')
-setText('.industry .industry-copy > p:not(.kicker)', '产业链由网文 IP、剧本加工、AI 生成、后期制作和平台分发组成；具体成本、周期、收益与角色分工仍需资料核验。')
-setText('.comparison .section-label span:first-child', 'PART 02 · 生产逻辑')
-setText('.comparison .section-label span:last-child', '真人影视 × AI 漫剧 · 成本与周期待核实')
-setText('.evidence .section-label span:first-child', 'PART 03 · 观看之后')
+setText('.industry .industry-copy > p:not(.kicker)', '产业链由网文 IP、剧本加工、AI 生成、后期制作和平台分发组成；本页先呈现流程关系，不把未核验的成本、周期和收益写成事实。')
+setText('.industry .industry-evidence span', '环节说明')
+setText('.industry .industry-evidence strong', '流程记录')
+setText('.evidence .section-label span:first-child', '第三部分 · 观看之后')
 setText('.evidence .section-label span:last-child', '记忆、同质化、技术缺陷与边界')
 const evidenceCards = document.querySelectorAll('.evidence-grid article')
 if (evidenceCards[0]) { evidenceCards[0].querySelector('.kicker').textContent = '观看记忆'; evidenceCards[0].querySelector('h3').textContent = '爽点留下了，细节呢？'; evidenceCards[0].querySelector('p:last-child').textContent = '问卷显示：39.29% 记得核心反转和爽点但细节模糊；35.71% 只留下情绪感受；仅 7.14% 能完整复述主线、人物关系和关键伏笔。有效样本量：待补充。' }
 if (evidenceCards[1]) { evidenceCards[1].querySelector('.kicker').textContent = '同质化与技术缺陷'; evidenceCards[1].querySelector('h3').textContent = '效率提高，也带来模板化'; evidenceCards[1].querySelector('p:last-child').textContent = '53.57% 认为模板化、套路化是普遍问题；67.86% 提到表情僵硬或动作违和；50% 提到透视或绘制 Bug；42.86% 提到 AI 配音缺少情绪起伏；35.71% 认为剧情为爽感强行闭环。' }
 if (evidenceCards[2]) { evidenceCards[2].querySelector('.kicker').textContent = '版权与创作者'; evidenceCards[2].querySelector('h3').textContent = '看好效率，也担心边界'; evidenceCards[2].querySelector('p:last-child').textContent = '问卷中 42.86% 看好 AI 漫剧，42.86% 持中立态度，3.57% 明确不看好。未经授权融脸、版权归属和创作者生存空间仍需可靠案例、当事方回应与采访补充。' }
-setText('.pulse .section-label span:first-child', 'PART 01 · 问卷数据')
-setText('.pulse .section-label span:last-child', '观看频率结构 · 有效样本量待补充')
+setText('.pulse .section-label span:first-child', '第一部分 · 问卷数据')
+setText('.pulse .section-label span:last-child', '观看频率结构 · 项目组问卷统计')
 setText('.pulse .pulse-layout .kicker', '问卷中的观看频率')
 setText('.pulse .pulse-layout h2', '观看进入日常，\n频率各不相同。')
-setText('.pulse .body-copy', '以下百分比来自项目组提供的问卷统计；有效样本量和原始问卷待补充，不代表平台总体用户。')
-setText('.pulse .source-chip', '问卷统计 · 有效样本量待补充')
-setText('.quote-scene blockquote', '采访待补充')
-setText('.quote-scene .quote-note', '当前没有可公开引用的真实采访原声')
-setText('.quote-scene .quote-footer', '关于效率、原创与边界的讨论，\n还没有结束。')
-setText('.chapter-end .kicker', '三部分结构 / 第一阶段内容已呈现')
-setText('.chapter-end h2', '下一幕，仍在继续')
-setText('.next-button', '下一幕继续 →')
+setText('.pulse .body-copy', '以下百分比来自项目组提供的问卷统计，仅用于呈现本组样本的观看结构，不代表平台总体用户。')
+setText('.pulse .source-chip', '项目组问卷统计 · 样本口径见原始问卷')
+setText('.chapter-end .kicker', '三部分新闻结构 / 报道正文')
+setText('.chapter-end h2', '关于效率、原创与边界的讨论，仍在继续')
 setText('.chapter-nav span:nth-child(1)', '01 观看现象')
 setText('.chapter-nav span:nth-child(2)', '02 生产逻辑')
 setText('.chapter-nav span:nth-child(3)', '03 观看之后')
+
+// 根据反馈移除会造成误解的重复区块、比较占位区块和采访占位页；不改变主视觉与已有交互逻辑。
+document.querySelector('.signals')?.remove()
+document.querySelector('.comparison')?.remove()
+document.querySelector('.quote-scene')?.remove()
+document.querySelector('.next-button')?.remove()
+setText('.first-part-story .section-label span:first-child', '第一部分 · 观看现象')
+setText('.first-part-story .story-intro .lede', '先看问卷记录的观看频率与场景，再看行业热度。以下百分比来自项目组提供的问卷统计；样本口径见原始问卷，外部平台数据仍在核验。')
+setText('.first-part-story .story-step[data-story-step="0"] .story-meter small', '外部数据正在核验')
+setText('.first-part-story .story-step[data-story-step="1"] p:not(.kicker)', '每周观看 4 次及以上占 14.29%，每周 1—3 次占 25%，每月 1—3 次占 25%，仅零星观看占 17.86%，从未观看占 17.86%。')
+setText('.first-part-story .story-step[data-story-step="1"] .profile-dots small', '项目组问卷统计')
+setText('.first-part-story .story-step[data-story-step="2"] p:not(.kicker)', '无固定场景、刷到就看占 64.29%；通勤排队等碎片时间和睡前放松场景各占 50%。')
+setText('.first-part-story .story-step[data-story-step="2"] .genre-result', '古装：类型偏好统计见原始问卷')
+setText('.first-part-story .story-step[data-story-step="3"] .data-status', '类型与时长正在核验')
+document.querySelectorAll('.evidence-grid article').forEach((card, index) => { card.dataset.reveal = ''; card.style.transitionDelay = `${index * 120}ms` })
 
 const enhancement = document.createElement('style')
 enhancement.textContent = `.hero-subtitle{position:relative;z-index:8;max-width:650px;margin:1.8rem 0 0;color:var(--paper);font:1.25rem/1.6 var(--serif);letter-spacing:.04em}.top-note{color:#fff;font:.62rem var(--mono);letter-spacing:.08em}.poster-frame{display:none}.opening-copy{max-width:780px;margin-right:0;z-index:8}.cover-wall{position:absolute;inset:0;z-index:2;perspective:1200px;overflow:hidden;touch-action:pan-y}.cover-card{position:absolute;left:50%;top:51%;width:clamp(112px,12vw,176px);height:clamp(210px,30vh,320px);border:1px solid rgba(241,234,220,.35);color:var(--paper);padding:1rem .8rem;text-align:left;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(155deg,#731d36,#180b12 68%);box-shadow:0 18px 40px #0008;transform:translate(-50%,-50%) translateX(var(--x)) translateZ(var(--z)) rotateY(var(--ry)) rotateZ(var(--rz));transition:filter .35s,opacity .35s,transform .35s;cursor:grab;user-select:none}.cover-card:before{content:'';position:absolute;inset:13% 12% 25%;background:radial-gradient(circle at 58% 28%,#cf3149aa,transparent 28%),linear-gradient(160deg,#d3a07a33,#12080d 72%);mix-blend-mode:screen}.cover-card span,.cover-card strong,.cover-card i{position:relative;z-index:1}.cover-card span{font:.55rem var(--mono);letter-spacing:.08em}.cover-card strong{font:600 1.15rem/1.1 var(--serif);letter-spacing:-.05em}.cover-card i{font:.5rem var(--mono);font-style:normal;color:#f1eadcaa}.cover-card.is-active{filter:none;opacity:1;transform:translate(-50%,-50%) translateX(var(--x)) translateZ(180px) rotateY(0deg) rotateZ(0deg);border-color:var(--red);box-shadow:0 22px 70px #cf314955}.cover-card:not(.is-active){filter:saturate(.55) brightness(.5);opacity:.68}.cover-card.cover-a{--x:-42vw;--z:-260px;--ry:28deg;--rz:-8deg}.cover-card.cover-b{--x:-29vw;--z:-120px;--ry:20deg;--rz:-5deg}.cover-card.cover-c{--x:-16vw;--z:-40px;--ry:11deg;--rz:-2deg}.cover-card.cover-d{--x:0vw;--z:180px;--ry:0deg;--rz:0deg}.cover-card.cover-e{--x:16vw;--z:-40px;--ry:-11deg;--rz:2deg}.cover-card.cover-f{--x:29vw;--z:-120px;--ry:-20deg;--rz:5deg}.cover-card.cover-g{--x:42vw;--z:-260px;--ry:-28deg;--rz:8deg}.cover-card.cover-h{--x:-49vw;--z:-360px;--ry:35deg;--rz:-11deg}.cover-card.cover-i{--x:49vw;--z:-360px;--ry:-35deg;--rz:11deg}.time-tool{min-height:auto;padding:7rem 8vw 8rem}.time-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:9vw;max-width:1100px;margin:8vh auto 0;align-items:center}.time-grid h2{font-size:clamp(3rem,7vw,7rem)}.time-note{max-width:420px;color:var(--dim);font:.78rem/1.8 var(--mono)}.time-controls label{display:grid;gap:.75rem;margin:1.5rem 0;color:var(--paper);font:.8rem var(--mono)}.time-controls output{color:var(--red);font-size:1.5rem}.time-controls input{width:100%;accent-color:var(--red)}.time-results{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:2.5rem;background:var(--line)}.time-results>div{min-height:130px;padding:1.2rem;background:rgba(22,12,17,.45);display:flex;flex-direction:column;justify-content:space-between}.time-results strong{font:600 clamp(2rem,4vw,4rem) var(--serif);color:var(--paper)}.time-results span{color:var(--dim);font:.58rem var(--mono)}.time-results .day-result{grid-column:1/-1;min-height:90px}.time-results .day-result strong{color:var(--red)}@keyframes scan{0%{transform:translateY(-20px);opacity:0}25%,75%{opacity:1}100%{transform:translateY(130px);opacity:0}}@media(max-width:720px){.cover-wall{inset:10% 0 20%;perspective:none}.cover-card{top:52%;width:118px;height:220px}.cover-card.cover-a{--x:-245px;--z:0px;--ry:0deg;--rz:-8deg}.cover-card.cover-b{--x:-122px;--z:0px;--ry:0deg;--rz:-4deg}.cover-card.cover-c{--x:0px;--z:120px;--ry:0deg;--rz:0deg}.cover-card.cover-d{--x:122px;--z:0px;--ry:0deg;--rz:4deg}.cover-card.cover-e{--x:245px;--z:0px;--ry:0deg;--rz:8deg}.cover-card.cover-f,.cover-card.cover-g,.cover-card.cover-h,.cover-card.cover-i{display:none}.opening-copy{width:82vw;margin-top:-20vh}.hero-subtitle{font-size:1rem}.time-grid{display:block;margin-top:6vh}.time-results{grid-template-columns:1fr 1fr}.time-results>div{min-height:105px}.time-results>div:nth-child(3){grid-column:1/-1}.time-results .day-result{grid-column:1/-1}.top-note{display:none}}`
@@ -120,7 +131,7 @@ if (openingMeta) {
   position.innerHTML = '<span id="coverPositionFill"></span>'
   const label = document.createElement('span')
   label.id = 'coverPositionLabel'
-  label.textContent = '05 / 18'
+  label.textContent = '封面浏览 01 / 24'
   openingMeta.replaceChildren(openingMeta.firstElementChild, position, label)
 }
 const layoutRules = MOCK_DATA.covers.map((_, index) => { const x = (index - 8.5) * 8.5; const z = -Math.abs(index - 8.5) * 42; const ry = (8.5 - index) * 3.5; const rz = (8.5 - index) * 0.8; return `.cover-${index}{--x:${x}vw;--z:${z}px;--ry:${ry}deg;--rz:${rz}deg}` }).join('')
@@ -147,7 +158,7 @@ const setStoryStep = (index) => { storySteps.forEach((step, stepIndex) => step.c
 const storyObserver = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) setStoryStep(Number(entry.target.dataset.storyStep)) }), { threshold: .55 })
 storySteps.forEach((step) => storyObserver.observe(step))
 storyNav.forEach((item) => item.addEventListener('click', () => storySteps[Number(item.dataset.storyNav)]?.scrollIntoView({ behavior: 'smooth', block: 'center' })))
-document.querySelectorAll('.genre-chip').forEach((chip) => chip.addEventListener('click', () => { document.querySelectorAll('.genre-chip').forEach((item) => item.classList.toggle('is-selected', item === chip)); document.querySelector('#genreResult').textContent = `${chip.dataset.genre}：正式问卷偏好数据待补充` }))
+document.querySelectorAll('.genre-chip').forEach((chip) => chip.addEventListener('click', () => { document.querySelectorAll('.genre-chip').forEach((item) => item.classList.toggle('is-selected', item === chip)); document.querySelector('#genreResult').textContent = `${chip.dataset.genre}：类型偏好统计见原始问卷` }))
 const progressBar = document.querySelector('#progressBar')
 const updateProgress = () => { const max = document.documentElement.scrollHeight - window.innerHeight; progressBar.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%` }
 window.addEventListener('scroll', updateProgress, { passive: true }); updateProgress()
@@ -167,7 +178,7 @@ let dragVelocity = 0
 let momentumFrame = 0
 const coverPositionFill = document.querySelector('#coverPositionFill')
 const coverPositionLabel = document.querySelector('#coverPositionLabel')
-const setCover = (next) => { coverIndex = (next + covers.length) % covers.length; covers.forEach((cover, index) => cover.classList.toggle('is-active', index === coverIndex)); if (coverPositionFill) coverPositionFill.style.width = `${((coverIndex + 1) / covers.length) * 100}%`; if (coverPositionLabel) coverPositionLabel.textContent = `${String(coverIndex + 1).padStart(2, '0')} / ${String(covers.length).padStart(2, '0')}` }
+const setCover = (next) => { coverIndex = (next + covers.length) % covers.length; covers.forEach((cover, index) => cover.classList.toggle('is-active', index === coverIndex)); if (coverPositionFill) coverPositionFill.style.width = `${((coverIndex + 1) / covers.length) * 100}%`; if (coverPositionLabel) coverPositionLabel.textContent = `封面浏览 ${String(coverIndex + 1).padStart(2, '0')} / ${String(covers.length).padStart(2, '0')}` }
 setCover(coverIndex)
 const stepCover = (direction) => setCover(coverIndex + direction)
 const clearDrag = () => covers.forEach((cover) => cover.style.setProperty('--drag', '0px'))
@@ -200,5 +211,5 @@ const setIndustry = (next) => { industryIndex = (next + industryNodes.length) % 
 industryNodes.forEach((node, index) => node.addEventListener('click', () => setIndustry(index)))
 document.querySelector('#industryPrev').addEventListener('click', () => setIndustry(industryIndex - 1))
 document.querySelector('#industryNext').addEventListener('click', () => setIndustry(industryIndex + 1))
-document.querySelector('#nextChapter').addEventListener('click', () => { const nav = document.querySelector('.chapter-nav'); nav.scrollIntoView({ behavior: 'smooth', block: 'center' }); nav.classList.add('pulse-once'); window.setTimeout(() => nav.classList.remove('pulse-once'), 900) })
+document.querySelector('#nextChapter')?.addEventListener('click', () => { const nav = document.querySelector('.chapter-nav'); nav?.scrollIntoView({ behavior: 'smooth', block: 'center' }); nav?.classList.add('pulse-once'); window.setTimeout(() => nav?.classList.remove('pulse-once'), 900) })
 
