@@ -1,13 +1,13 @@
 import './styles.css'
 
-// MOCK_DATA：集中管理页面文案、问卷统计与待补充字段；封面名称仅为视觉占位，不代表真实作品。
+// 页面数据集中管理：问卷比例为项目组提供的统计，封面名称为视觉素材标题。
 const MOCK_DATA = {
   title: '谁在制造我们的快乐？',
   subtitle: 'AI漫剧热潮背后的流量、创作与注意力',
   intro: '当一集几分钟的 AI 漫剧在夜里接连播放，快乐像一枚被精准投递的糖果。我们追踪的不是某一部作品，而是观看如何变成习惯：被什么吸引、停留多久、又为什么继续点下去。',
   cards: [
     ['01 / 进入日常', '刷到就看', '问卷显示，64.29% 的受访者没有固定观看场景，通常是在信息流中刷到后观看。'],
-    ['02 / 碎片时间', '通勤与睡前', '通勤、排队等碎片时间和睡前放松场景各占 50%；数据来自项目组问卷。'],
+    ['02 / 碎片时间', '通勤与睡前', '通勤、排队等碎片时间和睡前放松场景各占 50%，学习、工作间隙摸鱼解压占 32.14%；数据来自项目组问卷。'],
     ['03 / 观看频率', '从偶尔到持续', '每周观看 4 次及以上占 14.29%，每周 1—3 次占 25%；每月 1—3 次占 25%。']
   ],
   metrics: [
@@ -25,28 +25,28 @@ const MOCK_DATA = {
     ['平台分发', '推荐与回流', '平台承担上线、推荐和反馈回流；投流规则、分发数据与创作者访谈需回到公开资料核对。']
   ],
   comparison: [
-    ['制作方式', '真人拍摄 + 现场调度', '生成式画面 + 人工筛选与后期', '待补充：需采访制片人与制作团队'],
-    ['成本与周期', '待补充真实片单样本', '待补充真实工具与团队样本', '不得用模拟数字替代'],
-    ['人员需求', '演员、导演、摄影、场务等', '编剧、提示词/美术、剪辑、配音等', '待补充：需核对具体岗位']
+    ['制作方式', '真人拍摄 + 现场调度', '生成式画面 + 人工筛选与后期', '生产方式说明'],
+    ['成本与周期', '受演员、场地与拍摄安排影响', '受工具、人工筛选与后期安排影响', '需结合具体作品判断'],
+    ['人员需求', '演员、导演、摄影、场务等', '编剧、美术、剪辑、配音等', '岗位组合不同']
   ],
   covers: [
-    ['虚构占位 01', '凤阙回声', '古装'], ['虚构占位 02', '她的下一集', '都市爱情'], ['虚构占位 03', '热搜之外', '悬疑'],
-    ['虚构占位 04', '一秒入戏', '奇幻'], ['虚构占位 05', '循环播放', '逆袭'], ['虚构占位 06', '谁在追更', '家庭伦理'],
-    ['虚构占位 07', '情绪上钩', '都市爱情'], ['虚构占位 08', '暂停以后', '悬疑'], ['虚构占位 09', '短集长夜', '古装'],
-    ['虚构占位 10', '镜中来客', '奇幻'], ['虚构占位 11', '回到雨季', '都市爱情'], ['虚构占位 12', '沉默证词', '悬疑'],
-    ['虚构占位 13', '逆风开局', '逆袭'], ['虚构占位 14', '家门以后', '家庭伦理'], ['虚构占位 15', '月下长安', '古装'],
-    ['虚构占位 16', '梦境加载中', '奇幻'], ['虚构占位 17', '三十秒心动', '都市爱情'], ['虚构占位 18', '最后一页', '悬疑'],
-    ['虚构占位 19', '落雪之后', '家庭伦理'], ['虚构占位 20', '霓虹证词', '悬疑'], ['虚构占位 21', '长安新梦', '古装'],
-    ['虚构占位 22', '她从雾中来', '奇幻'], ['虚构占位 23', '反转人生', '逆袭'], ['虚构占位 24', '心动倒计时', '都市爱情']
+    ['视觉封面 01', '凤阙回声', '古装'], ['视觉封面 02', '她的下一集', '都市爱情'], ['视觉封面 03', '热搜之外', '悬疑'],
+    ['视觉封面 04', '一秒入戏', '奇幻'], ['视觉封面 05', '循环播放', '逆袭'], ['视觉封面 06', '谁在追更', '家庭伦理'],
+    ['视觉封面 07', '情绪上钩', '都市爱情'], ['视觉封面 08', '暂停以后', '悬疑'], ['视觉封面 09', '短集长夜', '古装'],
+    ['视觉封面 10', '镜中来客', '奇幻'], ['视觉封面 11', '回到雨季', '都市爱情'], ['视觉封面 12', '沉默证词', '悬疑'],
+    ['视觉封面 13', '逆风开局', '逆袭'], ['视觉封面 14', '家门以后', '家庭伦理'], ['视觉封面 15', '月下长安', '古装'],
+    ['视觉封面 16', '梦境加载中', '奇幻'], ['视觉封面 17', '三十秒心动', '都市爱情'], ['视觉封面 18', '最后一页', '悬疑'],
+    ['视觉封面 19', '落雪之后', '家庭伦理'], ['视觉封面 20', '霓虹证词', '悬疑'], ['视觉封面 21', '长安新梦', '古装'],
+    ['视觉封面 22', '她从雾中来', '奇幻'], ['视觉封面 23', '反转人生', '逆袭'], ['视觉封面 24', '心动倒计时', '都市爱情']
   ],
-  source: '资料说明：百分比来自项目组提供的问卷统计；样本口径见原始问卷，外部行业数据需逐项核验。'
+  source: '数据来源：问卷星调查，有效样本28份，受访者主要来自上海。数据仅反映本次受访者的观看体验与态度，不代表全国用户。'
 }
 
 const app = document.querySelector('#app')
 app.innerHTML = `
 <header class="topbar"><div class="progress"><span id="progressBar"></span></div><span class="top-note">AI 漫剧观察</span></header>
 <main>
-<section class="opening scene" id="opening" data-reveal><div class="opening-noise"></div><div class="cover-wall" id="coverWall" aria-label="虚构 AI 漫剧封面墙">${MOCK_DATA.covers.map((cover, index) => `<button class="cover-card cover-${index}" data-cover-index="${index}" type="button" aria-label="查看 ${cover[0]}：${cover[1]}"><span>${cover[0]}</span><strong>${cover[1]}</strong><i>${cover[2]} · AI 漫剧视觉占位</i></button>`).join('')}</div><div class="opening-copy"><p class="kicker">AI 漫剧热潮 · 第一章</p><h1>${MOCK_DATA.title}</h1><p class="hero-subtitle">${MOCK_DATA.subtitle}</p><p class="dek">一场关于流量、创作与注意力的现场观察</p></div><div class="opening-meta"><span>左右滑动，探索短剧世界</span><span class="scroll-line"></span><span>01—18</span></div><div class="poster-frame"><div class="poster-label">待替换视觉素材<br>AI 漫剧画面占位</div><div class="poster-scan"></div></div></section>
+<section class="opening scene" id="opening" data-reveal><div class="opening-noise"></div><div class="cover-wall" id="coverWall" aria-label="AI 漫剧封面墙">${MOCK_DATA.covers.map((cover, index) => `<button class="cover-card cover-${index}" data-cover-index="${index}" type="button" aria-label="查看视觉封面 ${index + 1}：${cover[1]}"><span>视觉封面 ${String(index + 1).padStart(2, '0')}</span><strong>${cover[1]}</strong><i>${cover[2]} · AI 漫剧视觉素材</i></button>`).join('')}</div><div class="opening-copy"><p class="kicker">AI 漫剧热潮 · 观看现象</p><h1>${MOCK_DATA.title}</h1><p class="hero-subtitle">${MOCK_DATA.subtitle}</p><p class="dek">一场关于流量、创作与注意力的现场观察</p></div><div class="opening-meta"><span>左右滑动，探索短剧世界</span><span class="scroll-line"></span><span>正在浏览：01 / 24</span></div><div class="poster-frame"><div class="poster-label">AI 漫剧画面素材</div><div class="poster-scan"></div></div></section>
 <section class="chapter-intro scene ivory" data-reveal><div class="section-label"><span>PART 01 · 观看现象</span><span>红果 AI 漫剧如何进入日常观看</span></div><div class="chapter-grid"><div class="chapter-stamp">01</div><div><p class="kicker ink">第一部分：观看现象</p><h2>快乐被切成<br /><em>一小段一小段。</em></h2><p class="lede">${MOCK_DATA.intro} 问卷有效样本量：待补充。</p><div class="source-chip"><span class="source-dot"></span>${MOCK_DATA.source}</div></div></div></section>
 <section class="signals scene wine" data-reveal><div class="section-label light"><span>PART 01 · 观看现象</span><span>观看场景与频率</span></div><div class="signal-head"><p class="kicker">红果 AI 漫剧进入日常的方式</p><h2>谁在观看<br /><em>又在何时观看？</em></h2></div><div class="signal-list">${MOCK_DATA.cards.map((item, index) => `<article class="signal-card" tabindex="0"><span class="signal-number">0${index + 1}</span><div><p class="card-kicker">${item[0]}</p><h3>${item[1]}</h3><p>${item[2]}</p></div><span class="arrow">↗</span></article>`).join('')}</div></section>
 <section class="industry scene" data-reveal><div class="section-label"><span>PART 02 · 生产逻辑</span><span>从网文 IP 到平台分发 · 事实待补充</span></div><div class="industry-layout"><div class="industry-copy"><p class="kicker ink">第二部分：生产逻辑</p><h2>从网文 IP 到平台分发</h2><p id="industryDetail">产业链由网文 IP、剧本加工、AI 生成、后期制作和平台分发组成；点击节点查看待补充证据。</p><span class="source-chip dark"><span class="source-dot"></span>本节不填入未经核验的行业数字</span></div><div class="industry-stage"><div class="industry-rail" id="industryRail">${MOCK_DATA.industry.map((item, index) => `<button class="industry-node ${index === 0 ? 'is-active' : ''}" data-node-index="${index}" type="button"><span>0${index + 1}</span><strong>${item[0]}</strong><small>${item[1]}</small></button>`).join('')}</div><div class="industry-controls"><button type="button" id="industryPrev">上一步</button><span id="industryStep">01 / 05</span><button type="button" id="industryNext">下一步</button></div><div class="industry-evidence" id="industryEvidence"><span>证据状态</span><strong>待补充</strong><p>${MOCK_DATA.industry[0][2]}</p></div></div></div></section>
@@ -68,44 +68,60 @@ document.querySelector('.chapter-intro')?.after(firstPart)
 
 // 新闻结构与问卷呈现：只替换文字和数据，不改变既有交互或视觉结构。
 const setText = (selector, value) => { const node = document.querySelector(selector); if (!node) return; if (node.matches('.source-chip')) { const dot = node.querySelector('.source-dot'); node.textContent = ''; if (dot) node.append(dot); node.append(document.createTextNode(value)); } else node.textContent = value }
-setText('.industry .section-label span:first-child', '第二部分 · 生产逻辑')
+setText('.industry .section-label span:first-child', '内容生产')
 setText('.industry .section-label span:last-child', '从网文 IP 到平台分发')
-setText('.industry .industry-copy .kicker', '第二部分：生产逻辑')
+setText('.industry .industry-copy .kicker', '内容生产')
 setText('.industry .industry-copy h2', '从网文 IP 到平台分发')
 setText('.industry .industry-copy > p:not(.kicker)', '产业链由网文 IP、剧本加工、AI 生成、后期制作和平台分发组成；本页先呈现流程关系，不把未核验的成本、周期和收益写成事实。')
 setText('.industry .industry-evidence span', '环节说明')
 setText('.industry .industry-evidence strong', '流程记录')
-setText('.evidence .section-label span:first-child', '第三部分 · 观看之后')
-setText('.evidence .section-label span:last-child', '记忆、同质化、技术缺陷与边界')
+setText('.evidence .section-label span:first-child', '观看之后')
+setText('.evidence .section-label span:last-child', '观看体验与行业问题')
+setText('.comparison .section-label span:first-child', '内容生产')
+setText('.comparison .section-label span:last-child', '真人短剧与 AI 漫剧')
+setText('.comparison .comparison-grid .kicker', '同一条赛道，不同的生产方式')
+setText('.comparison .comparison-grid h2', '同一条赛道，\n不同的生产方式')
+setText('.comparison .comparison-grid .body-copy', '真人短剧依靠演员、现场拍摄和后期制作完成；AI 漫剧则更多使用生成式工具参与画面、配音和剪辑。两种方式的具体成本和周期存在差异，但需要结合具体作品和制作团队判断。')
+const comparisonTable = document.querySelector('.comparison-table')
+if (comparisonTable) comparisonTable.innerHTML = '<p class="comparison-summary">真人短剧：演员、导演、摄影、场务与后期协同完成现场拍摄。<br /><br />AI 漫剧：网文 IP 经剧本加工后，由生成式工具参与画面、配音和剪辑，再经过人工筛选与后期制作。<br /><br />这里呈现的是生产方式差异，不把缺少具体样本支持的成本数字写成结论。</p>'
 const evidenceCards = document.querySelectorAll('.evidence-grid article')
-if (evidenceCards[0]) { evidenceCards[0].querySelector('.kicker').textContent = '观看记忆'; evidenceCards[0].querySelector('h3').textContent = '爽点留下了，细节呢？'; evidenceCards[0].querySelector('p:last-child').textContent = '问卷显示：39.29% 记得核心反转和爽点但细节模糊；35.71% 只留下情绪感受；仅 7.14% 能完整复述主线、人物关系和关键伏笔。有效样本量：待补充。' }
-if (evidenceCards[1]) { evidenceCards[1].querySelector('.kicker').textContent = '同质化与技术缺陷'; evidenceCards[1].querySelector('h3').textContent = '效率提高，也带来模板化'; evidenceCards[1].querySelector('p:last-child').textContent = '53.57% 认为模板化、套路化是普遍问题；67.86% 提到表情僵硬或动作违和；50% 提到透视或绘制 Bug；42.86% 提到 AI 配音缺少情绪起伏；35.71% 认为剧情为爽感强行闭环。' }
-if (evidenceCards[2]) { evidenceCards[2].querySelector('.kicker').textContent = '版权与创作者'; evidenceCards[2].querySelector('h3').textContent = '看好效率，也担心边界'; evidenceCards[2].querySelector('p:last-child').textContent = '问卷中 42.86% 看好 AI 漫剧，42.86% 持中立态度，3.57% 明确不看好。未经授权融脸、版权归属和创作者生存空间仍需可靠案例、当事方回应与采访补充。' }
-setText('.pulse .section-label span:first-child', '第一部分 · 问卷数据')
+if (evidenceCards[0]) { evidenceCards[0].querySelector('.kicker').textContent = '观看记忆'; evidenceCards[0].querySelector('h3').textContent = '观看之后，我们记住了什么？'; evidenceCards[0].querySelector('p:last-child').textContent = '39.29% 记得核心反转和爽点，但细节容易模糊；35.71% 只留下情绪感受，很快忘记大部分剧情细节；17.86% 看完后很难回忆人物，只记得当时的情绪；7.14% 能完整复述主线、人物关系和关键伏笔。' }
+if (evidenceCards[1]) { evidenceCards[1].querySelector('.kicker').textContent = '同质化与技术缺陷'; evidenceCards[1].querySelector('h3').textContent = 'AI 生成带来了哪些观看障碍？'; evidenceCards[1].querySelector('p:last-child').textContent = '53.57% 认为模板化、套路化是行业普遍问题；67.86% 提到表情僵硬、动作违和和 AI 感；50% 提到透视或人物绘制 Bug；42.86% 提到 AI 配音语调平直；35.71% 认为剧情为爽感强行闭环；28.57% 提到广告或弹窗打断节奏；25% 认为分镜粗糙、衔接生硬。' }
+if (evidenceCards[2]) { evidenceCards[2].querySelector('.kicker').textContent = '行业态度与边界'; evidenceCards[2].querySelector('h3').textContent = '效率提高之后，创作边界在哪里？'; evidenceCards[2].querySelector('p:last-child').textContent = '42.86% 看好 AI 漫剧，42.86% 持中立态度，3.57% 不太看好，10.71% 没有持续关注意愿。67.86% 希望完善版权审核和授权机制，67.86% 希望提升画面、配音与动作质量；50% 希望鼓励原创、减少流水线剧本，50% 希望约束低俗和价值观偏颇内容，28.57% 赞成建立内容分级。' }
+setText('.pulse .section-label span:first-child', '观看现象')
 setText('.pulse .section-label span:last-child', '观看频率结构 · 项目组问卷统计')
 setText('.pulse .pulse-layout .kicker', '问卷中的观看频率')
 setText('.pulse .pulse-layout h2', '观看进入日常，\n频率各不相同。')
 setText('.pulse .body-copy', '以下百分比来自项目组提供的问卷统计，仅用于呈现本组样本的观看结构，不代表平台总体用户。')
 setText('.pulse .source-chip', '项目组问卷统计 · 样本口径见原始问卷')
+setText('.chapter-intro .section-label span:first-child', '观看现象')
+setText('.chapter-intro .section-label span:last-child', '红果 AI 漫剧如何进入日常观看')
+setText('.chapter-intro .lede', `${MOCK_DATA.intro} ${MOCK_DATA.source}`)
 setText('.chapter-end .kicker', '三部分新闻结构 / 报道正文')
-setText('.chapter-end h2', '关于效率、原创与边界的讨论，仍在继续')
+setText('.chapter-end h2', 'AI 漫剧带来的不只是更快的生产方式，\n也是一场关于观看、原创和内容边界的讨论。')
 setText('.chapter-nav span:nth-child(1)', '01 观看现象')
 setText('.chapter-nav span:nth-child(2)', '02 生产逻辑')
 setText('.chapter-nav span:nth-child(3)', '03 观看之后')
+setText('.footer span:last-child', 'AI 漫剧融合新闻 H5')
 
 // 根据反馈移除会造成误解的重复区块、比较占位区块和采访占位页；不改变主视觉与已有交互逻辑。
 document.querySelector('.signals')?.remove()
-document.querySelector('.comparison')?.remove()
 document.querySelector('.quote-scene')?.remove()
 document.querySelector('.next-button')?.remove()
-setText('.first-part-story .section-label span:first-child', '第一部分 · 观看现象')
-setText('.first-part-story .story-intro .lede', '先看问卷记录的观看频率与场景，再看行业热度。以下百分比来自项目组提供的问卷统计；样本口径见原始问卷，外部平台数据仍在核验。')
-setText('.first-part-story .story-step[data-story-step="0"] .story-meter small', '外部数据正在核验')
+document.querySelector('.chapter-nav')?.remove()
+document.querySelector('.poster-frame')?.remove()
+setText('.first-part-story .section-label span:first-child', '观看现象')
+setText('.first-part-story .story-intro h2', '谁在观看，\n又在何时观看？')
+setText('.first-part-story .story-intro .lede', '先看问卷记录的观看频率、观看场景与题材偏好，再看观看之后留下的记忆和行业问题。')
+setText('.first-part-story .story-step[data-story-step="0"] h3', '红果 AI 漫剧如何进入日常观看')
+setText('.first-part-story .story-step[data-story-step="0"] p:not(.kicker)', '无固定场景、刷到就看占 64.29%；通勤、排队等碎片时间占 50%；睡前放松占 50%；学习、工作间隙摸鱼解压占 32.14%。')
+setText('.first-part-story .story-step[data-story-step="0"] .data-status', '项目组问卷统计')
+setText('.first-part-story .story-step[data-story-step="0"] .story-meter small', '观看场景分布')
 setText('.first-part-story .story-step[data-story-step="1"] p:not(.kicker)', '每周观看 4 次及以上占 14.29%，每周 1—3 次占 25%，每月 1—3 次占 25%，仅零星观看占 17.86%，从未观看占 17.86%。')
 setText('.first-part-story .story-step[data-story-step="1"] .profile-dots small', '项目组问卷统计')
 setText('.first-part-story .story-step[data-story-step="2"] p:not(.kicker)', '无固定场景、刷到就看占 64.29%；通勤排队等碎片时间和睡前放松场景各占 50%。')
-setText('.first-part-story .story-step[data-story-step="2"] .genre-result', '古装：类型偏好统计见原始问卷')
-setText('.first-part-story .story-step[data-story-step="3"] .data-status', '类型与时长正在核验')
+setText('.first-part-story .story-step[data-story-step="2"] .genre-result', '逆袭爽文 64.29% · 都市职场 60.71% · 古风言情 53.57% · 悬疑探案 42.86% · 玄幻奇幻 32.14% · 家庭伦理 10.71%')
+setText('.first-part-story .story-step[data-story-step="3"] .data-status', '题材偏好统计')
 document.querySelectorAll('.evidence-grid article').forEach((card, index) => { card.dataset.reveal = ''; card.style.transitionDelay = `${index * 120}ms` })
 
 const enhancement = document.createElement('style')
@@ -149,6 +165,9 @@ const clarityRules = MOCK_DATA.covers.map((_, index) => { const angle = (index /
 const clarityStyle = document.createElement('style')
 clarityStyle.textContent = `.opening .cover-card{opacity:.96;filter:saturate(1.12) contrast(1.12) brightness(1.02);backface-visibility:hidden}.opening .cover-card.is-active{opacity:1;filter:saturate(1.25) contrast(1.16) brightness(1.16);box-shadow:0 24px 78px #cf314977}.opening.is-launching .cover-card{opacity:.12;filter:blur(1px) brightness(.8)}@media(min-width:721px){.opening .cover-card{width:clamp(130px,13vw,200px);height:clamp(230px,32vh,340px)}}${clarityRules}`
 document.head.append(clarityStyle)
+const readabilityStyle = document.createElement('style')
+readabilityStyle.textContent = `.opening:before{background:radial-gradient(ellipse at center,rgba(18,8,13,.68) 0 22%,rgba(18,8,13,.38) 43%,rgba(18,8,13,.08) 70%,transparent 86%),linear-gradient(90deg,rgba(18,8,13,.18),transparent 28%,transparent 72%,rgba(18,8,13,.18))}.opening{background:radial-gradient(circle at 58% 44%,rgba(145,36,61,.82),transparent 34%),linear-gradient(125deg,#26121b 0%,#641d31 55%,#241019 100%)}.opening-copy h1,.opening-copy .hero-subtitle,.opening-copy .dek{ text-shadow:0 3px 22px rgba(0,0,0,.45)}.opening .cover-card{filter:saturate(1.18) contrast(1.12) brightness(1.16);opacity:1}.opening .cover-card.is-active{filter:saturate(1.28) contrast(1.18) brightness(1.24)}.comparison-summary{margin:0;color:#5a4f4c;font:1rem/1.9 var(--serif)}.evidence-grid article[data-reveal]{opacity:.12;transform:translateY(26px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s}.evidence-grid article[data-reveal].is-visible{opacity:1;transform:translateY(0)}.evidence-grid article[data-reveal].is-visible:hover,.evidence-grid article[data-reveal].is-visible:focus-within{background:rgba(207,49,73,.1);border-color:rgba(207,49,73,.7)}@media(prefers-reduced-motion:reduce){.evidence-grid article[data-reveal]{transition-duration:.01ms!important}}`
+document.head.append(readabilityStyle)
 const observer = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('is-visible')), { threshold: 0.16 })
 document.querySelectorAll('[data-reveal]').forEach((scene) => observer.observe(scene))
 document.querySelector('#opening').classList.add('is-visible')
