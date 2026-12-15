@@ -1,3 +1,4 @@
+import { chapterThree, chapterThreeEnd } from './chapter-three.js'
 import { chapterTwo } from './chapter-two.js'
 import { chapterOne } from './chapter-one.js'
 
@@ -68,20 +69,7 @@ function panel(key, kicker, title, copy, tone = 'ivory') {
     chart(key) + '</div></section>'
 }
 
-export function newsMarkup() {
-  return `
-  ${chapterOne()}
-  ${chapterTwo(SURVEY.production)}
-  <section class="news-divider wine" id="after"><p class="news-kicker">03 观看之后</p>
-    <h2>观看之后，我们<em>留下了什么？</em></h2><p>AI 漫剧的制作与传播也带来了肖像授权等争议。项目组问卷补充呈现了受访者对剧情记忆、质量和创作边界的感受。</p>
-  </section>
-  <aside class="report-note wine"><p class="news-kicker">报道中的版权与肖像争议</p><p>《界面新闻》2026年10月14日报道，AI短剧《桃花簪》相关人格权纠纷中，网名“七海”的原告主张角色形象与其写真高度相似。报道时案件已开庭，尚未当庭宣判。另一当事人“白菜”相关各方已刊登道歉声明。</p><a href="https://www.jiemian.com/article/15183853.html" target="_blank" rel="noopener noreferrer">阅读《界面新闻》庭审报道 ↗</a></aside>
-  ${panel('memory', '观看记忆 · 单选', '观看之后，我们记住了什么？', '约39% 的受访者记得核心反转和爽点，但细节容易模糊；能完整复述主线、人物关系和关键伏笔的约占7%。')}
-  ${panel('homogeneity', '内容同质化 · 单选', '套路化是普遍感受吗？', '约54% 认为模板化、套路化是行业普遍问题；约36% 认为部分作品套路严重，但仍有少量差异化作品。', 'wine')}
-  ${panel('defects', '观看障碍 · 多选', 'AI 生成带来了哪些观看障碍？', '在本次调查中，受访者主要提到人物表情、动作和配音等问题。约68% 选择了人物表情僵硬、动作违和、AI 感强。')}
-  ${panel('outlook', '行业态度 · 单选', '对 AI 漫剧的未来怎么看？', '看好与持中立态度的受访者各约占43%；约4% 不太看好，约11% 没有持续关注意愿。', 'wine')}
-  ${panel('improvements', '改进方向 · 多选', '效率提高，也带来新的边界问题', '完善版权审核与 IP 授权、提升画面配音动作质量，均有约68% 的受访者选择。鼓励原创和约束低俗内容各获约50% 的选择。')}
-  <section class="time-tool scene wine"><div class="time-grid"><div><p class="news-kicker">个人时间体验</p>
+const timeTool = `  <section class="time-tool scene wine"><div class="time-grid"><div><p class="news-kicker">个人时间体验</p>
     <h2>你把多少时间交给了短剧？</h2><p class="time-note">根据你的输入估算观看时长，不代表问卷或平台统计。</p></div>
     <div class="time-controls"><label>平均每天观看 <output id="hoursOutput">2.0</output> 小时
       <input id="hoursRange" type="range" min="0" max="12" step="0.5" value="2"></label>
@@ -90,18 +78,30 @@ export function newsMarkup() {
       <div><strong id="monthlyHours">43</strong><span>小时 / 月（4.3 周）</span></div>
       <div><strong id="yearlyHours">520</strong><span>小时 / 年（52 周）</span></div>
       <div class="day-result"><strong id="yearlyDays">21.7</strong><span>个 24 小时日 / 年</span></div></div></div></div></section>
-  <section class="news-end wine"><p>AI 漫剧带来的不只是更快的生产方式，也是一场关于观看、原创和内容边界的讨论。</p></section>
+`
+
+export function newsMarkup() {
+  return `
+  ${chapterOne()}
+  ${chapterTwo(SURVEY.production)}
+  ${chapterThree(chart, timeTool)}
   <section class="report-sources ivory" id="sources"><p class="news-kicker">资料来源</p><h2>资料来源与调查说明</h2>
     <p>本次项目组调查共收集28份问卷，受访者主要来自上海。第1题有5人表示未观看过红果AI漫剧，第3题和第5题仍有28人作答，相关结果保留原始统计口径。各题按原始统计口径呈现，多选题各项比例之和可超过100%。</p>
     <p>问卷属于小样本探索性调查，仅为新闻报道提供补充观察，不能代表全国用户或整个行业。文中问卷比例四舍五入至整数，单选题各项合计可能因舍入略有差异。</p>
-    <ul><li><a href="https://www.jiemian.com/article/14880049.html" target="_blank" rel="noopener noreferrer">界面新闻转载《2025 年网络文学 IP 转化报告》相关报道（2026-08-05）</a></li>
+    <ul><li><a href="https://www.thepaper.cn/newsDetail_forward_32923222" target="_blank" rel="noopener noreferrer">澎湃新闻《素人、明星遭 AI 短剧频繁“盗脸”，如何维权和规范？》</a></li>
+    <li><a href="https://www.thepaper.cn/newsDetail_forward_32893995" target="_blank" rel="noopener noreferrer">红果短剧《桃花簪》处理声明</a></li>
+    <li><a href="https://www.thepaper.cn/newsDetail_forward_34599499" target="_blank" rel="noopener noreferrer">澎湃号《丑狐》破亿 一人短剧的喜与忧</a></li>
+    <li><a href="https://www.court.gov.cn/zixun/xiangqing/233181.html" target="_blank" rel="noopener noreferrer">最高法《中华人民共和国民法典》</a></li>
+    <li><a href="https://www.court.gov.cn/zixun/xiangqing/511101.html" target="_blank" rel="noopener noreferrer">最高法发布《关于依法审理涉人工智能纠纷案件的意见》</a></li>
+    <li><a href="https://www.jiemian.com/article/14880049.html" target="_blank" rel="noopener noreferrer">界面新闻转载《2025 年网络文学 IP 转化报告》相关报道（2026-08-05）</a></li>
     <li><a href="https://pdf.dfcfw.com/pdf/H3_AP202602131819912565_1.pdf" target="_blank" rel="noopener noreferrer">国信证券《Seedance 2.0 开启新机遇》（2026 年 2 月，第 8、20 页）</a></li>
     <li><a href="https://ep.ycwb.com/epaper/xkb/html/2026-04/20/content_1515_748833.htm" target="_blank" rel="noopener noreferrer">新快报转引 DataEye-ADX 行业版（2026-04-20）</a></li>
     <li><a href="https://finance.ifeng.com/c/8xN79QUY80P" target="_blank" rel="noopener noreferrer">《财经》红果用户规模与制作报道</a></li>
     <li><a href="https://finance.sina.cn/hkstock/gggd/2026-10-29/detail-iniwwpnz5326734.d.html?vt=4" target="_blank" rel="noopener noreferrer">新浪财经转引野村证券报告</a></li>
     <li><a href="https://www.chinanews.com/cul/2026/09-03/10689528.shtml" target="_blank" rel="noopener noreferrer">中新网红果免费漫剧 App 报道</a></li>
     <li><a href="https://www.jiemian.com/article/15183853.html" target="_blank" rel="noopener noreferrer">界面新闻 AI 短剧人格权纠纷庭审报道</a></li></ul>
-  </section>`
+  </section>
+  ${chapterThreeEnd()}`
 }
 
 export function bindCharts() {

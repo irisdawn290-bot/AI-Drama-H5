@@ -18,6 +18,7 @@ const html = `<!doctype html>
 <link rel="stylesheet" href="./src/survey.css">
 <link rel="stylesheet" href="./src/chapter-one.css">
 <link rel="stylesheet" href="./src/chapter-two.css">
+<link rel="stylesheet" href="./src/chapter-three.css">
 </head><body>
 <header class="topbar"><div class="progress"><span id="progressBar"></span></div><span class="top-note">AI 漫剧观察</span></header>
 <main><section class="opening scene" id="opening"><div class="opening-noise"></div>
