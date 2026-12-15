@@ -1,3 +1,4 @@
+import { chapterTwo } from './chapter-two.js'
 import { chapterOne } from './chapter-one.js'
 
 // 问卷星统计截图，28 份有效样本。数值使用人数，百分比按 28 人计算。
@@ -70,21 +71,7 @@ function panel(key, kicker, title, copy, tone = 'ivory') {
 export function newsMarkup() {
   return `
   ${chapterOne()}
-  <section class="news-divider wine" id="production"><p class="news-kicker">02 内容生产</p>
-    <h2>从网文 IP 到<em>平台分发</em></h2><p>部分 AI 漫剧从网络文学或故事 IP 改编开始，经过剧本加工、画面与声音生成、人工筛选和后期制作，再进入平台分发。人工参与程度随作品和团队而异。</p>
-    <div class="flow-track" aria-label="生产流程"><span>小说 IP</span><span>剧本加工</span><span>AI 生成</span><span>后期制作</span><span>平台分发</span></div>
-    <details class="flow-details"><summary>展开流程说明</summary><p>故事 IP 经授权后进入剧本改编，长篇叙事被拆分为短集与镜头。生成环节制作画面或声音，团队筛选、剪辑并修正成片，随后由平台上线和分发。具体分工因作品而异。</p></details>
-  </section>
-  <section class="news-panel ivory"><div class="news-pair"><div class="news-copy"><p class="news-kicker">制作方式对比</p>
-    <h2>同一条赛道，不同的生产方式</h2><p>真人短剧依靠演员与现场拍摄，AI 漫剧更多使用生成式工具参与画面和声音制作。成本与周期需要结合具体作品判断。</p></div>
-    <div class="comparison-scroll"><table class="news-table"><thead><tr><th>维度</th><th>真人短剧</th><th>AI 漫剧</th></tr></thead>
-    <tbody><tr><th>制作方式</th><td>演员拍摄、现场调度、后期剪辑</td><td>生成式画面、配音、人工筛选与后期</td></tr>
-    <tr><th>主要人员</th><td>演员、导演、摄影、场务、剪辑等</td><td>编剧、美术或提示词人员、剪辑、配音等</td></tr>
-    <tr><th>内容来源</th><td>原创剧本或 IP 改编</td><td>网络文学、故事 IP 或原创设定</td></tr>
-    <tr><th>生产特点</th><td>依赖现场拍摄和人员协作</td><td>更依赖数字工具和后期整合</td></tr>
-    <tr><th>成本与周期</th><td>需结合具体作品判断</td><td>需结合具体团队和工具判断</td></tr></tbody></table></div></div></section>
-  <aside class="report-note ivory"><p class="news-kicker">报道中的制作现场</p><p>据《财经》采访，超维影像负责人龙新远介绍，该公司制作 AI 短剧时几乎只使用字节旗下的 Seedance 模型。这个案例呈现了一个制作团队的工具选择。</p><a href="https://finance.ifeng.com/c/8xN79QUY80P" target="_blank" rel="noopener noreferrer">阅读《财经》报道 ↗</a></aside>
-  ${panel('production', '生产优势认知 · 多选', '受访者看重哪些生产优势？', '约82% 的受访者选择了生产周期短、产能高、供给量大，约75% 选择了制作成本更低、降低 IP 改编门槛。这是受访者的看法，并非实际制作成本或周期统计。')}
+  ${chapterTwo(SURVEY.production)}
   <section class="news-divider wine" id="after"><p class="news-kicker">03 观看之后</p>
     <h2>观看之后，我们<em>留下了什么？</em></h2><p>AI 漫剧的制作与传播也带来了肖像授权等争议。项目组问卷补充呈现了受访者对剧情记忆、质量和创作边界的感受。</p>
   </section>
@@ -107,7 +94,10 @@ export function newsMarkup() {
   <section class="report-sources ivory" id="sources"><p class="news-kicker">资料来源</p><h2>资料来源与调查说明</h2>
     <p>本次项目组调查共收集28份问卷，受访者主要来自上海。第1题有5人表示未观看过红果AI漫剧，第3题和第5题仍有28人作答，相关结果保留原始统计口径。各题按原始统计口径呈现，多选题各项比例之和可超过100%。</p>
     <p>问卷属于小样本探索性调查，仅为新闻报道提供补充观察，不能代表全国用户或整个行业。文中问卷比例四舍五入至整数，单选题各项合计可能因舍入略有差异。</p>
-    <ul><li><a href="https://finance.ifeng.com/c/8xN79QUY80P" target="_blank" rel="noopener noreferrer">《财经》红果用户规模与制作报道</a></li>
+    <ul><li><a href="https://www.jiemian.com/article/14880049.html" target="_blank" rel="noopener noreferrer">界面新闻转载《2025 年网络文学 IP 转化报告》相关报道（2026-08-05）</a></li>
+    <li><a href="https://pdf.dfcfw.com/pdf/H3_AP202602131819912565_1.pdf" target="_blank" rel="noopener noreferrer">国信证券《Seedance 2.0 开启新机遇》（2026 年 2 月，第 8、20 页）</a></li>
+    <li><a href="https://ep.ycwb.com/epaper/xkb/html/2026-04/20/content_1515_748833.htm" target="_blank" rel="noopener noreferrer">新快报转引 DataEye-ADX 行业版（2026-04-20）</a></li>
+    <li><a href="https://finance.ifeng.com/c/8xN79QUY80P" target="_blank" rel="noopener noreferrer">《财经》红果用户规模与制作报道</a></li>
     <li><a href="https://finance.sina.cn/hkstock/gggd/2026-10-29/detail-iniwwpnz5326734.d.html?vt=4" target="_blank" rel="noopener noreferrer">新浪财经转引野村证券报告</a></li>
     <li><a href="https://www.chinanews.com/cul/2026/09-03/10689528.shtml" target="_blank" rel="noopener noreferrer">中新网红果免费漫剧 App 报道</a></li>
     <li><a href="https://www.jiemian.com/article/15183853.html" target="_blank" rel="noopener noreferrer">界面新闻 AI 短剧人格权纠纷庭审报道</a></li></ul>

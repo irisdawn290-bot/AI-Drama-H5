@@ -1,8 +1,10 @@
+import { bindChapterTwo } from './chapter-two.js'
 import { bindChapterOne } from './chapter-one.js'
 import { bindCharts } from './survey.js'
 
 bindCharts()
 bindChapterOne()
+bindChapterTwo()
 
 const progress = document.querySelector('#progressBar')
 let pending = false
