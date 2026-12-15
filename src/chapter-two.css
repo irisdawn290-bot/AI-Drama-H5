@@ -57,6 +57,9 @@
 .tile-grid i:nth-child(3n) { background: linear-gradient(35deg, #81636b 0 36%, #a58478 37% 65%, #c1a493 66%); }
 .tile-grid i:nth-child(5n) { background: linear-gradient(145deg, #987e83 0 38%, #765c70 39% 70%, #ad8b89 71%); }
 .tile-grid .tile-hit { background: #9e1b39; box-shadow: 0 0 0 1px #791229; }
+.tile-grid[data-selected="hit"] .tile-hit { box-shadow: 0 0 0 2px #791229; }
+.tile-grid[data-selected="other"] i:not(.tile-hit) { filter: saturate(1.25); }
+#timelineStatus { border-left: 3px solid #a72c42; padding-left: .9rem; font-weight: 600; }
 .tile-controls { margin-top: 1rem; }
 #tileStatus { font-weight: 700; }
 .chapter-next { display: inline-block; margin-top: .8rem; color: inherit; text-underline-offset: .25em; font-weight: 700; }

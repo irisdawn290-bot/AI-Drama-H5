@@ -108,7 +108,7 @@ export function chapterTwo(survey) {
     <div class="chapter-two-prose"><h3>故事越来越多，爆款却没有那么容易。</h3>
     <p>AI 工具为更多团队提供了进入制作环节的机会。作品供给增加，获得大量关注仍面临竞争。</p></div>
     <div class="market-stat"><strong>6 万部中的 96 部</strong><p>据新快报转引 DataEye-ADX 行业版，2025 年上线约 6 万部漫剧，其中 96 部播放量破亿，约占 0.16%。</p>
-    <div class="tile-grid" id="marketTiles" aria-hidden="true">${Array.from({length:625}, (_, i) => '<i' + (i === 312 ? ' class="tile-hit"' : '') + '></i>').join('')}</div>
+    <div class="tile-grid" id="marketTiles" data-selected="hit" aria-hidden="true">${Array.from({length:625}, (_, i) => '<i' + (i === 312 ? ' class="tile-hit"' : '') + '></i>').join('')}</div>
     <p class="chapter-source">示意图按约 96 部为一格汇总，亮格代表约 96 部达到破亿标准的作品，其他格代表其余作品。点击图格或下方选项查看统计分类。</p>
     <div class="tile-controls" role="group" aria-label="查看播放量分类"><button type="button" data-category="hit" aria-pressed="true">达到破亿标准</button><button type="button" data-category="other" aria-pressed="false">其余作品</button></div>
     <p id="tileStatus" aria-live="polite">达到播放量破亿标准</p>
@@ -174,7 +174,9 @@ export function bindChapterTwo() {
     const day = Number(range.value)
     document.querySelector('#dayMark').textContent = day + ' 天'
     document.querySelectorAll('.day-marker').forEach(marker => marker.style.left = (day / 150 * 100) + '%')
-    const status = day >= 90 ? '处于传统动态漫的示意周期区间。' : day >= 7 && day <= 14 ? '处于工业化 AI 漫剧的估算周期区间。' : '此标记位于两个估算周期区间之外。'
+    const status = day >= 90 ? '传统动态漫的估算周期区间 · 单分钟约 2,000—5,000 元 · 团队约 15—30 人。' :
+      day >= 7 && day <= 14 ? '工业化 AI 漫剧的估算周期区间 · 单分钟约 800—1,000 元以下 · 团队约 1—3 人。' :
+      '此标记位于两个估算周期区间之外。表中成本和人数为全剧制作参考值。'
     document.querySelector('#timelineStatus').textContent = status
   }
   range?.addEventListener('input', updateTimeline)
@@ -182,6 +184,7 @@ export function bindChapterTwo() {
   const grid = document.querySelector('#marketTiles')
   const controls = [...document.querySelectorAll('[data-category]')]
   function category(value) {
+    if (grid) grid.dataset.selected = value
     controls.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.category === value)))
     document.querySelector('#tileStatus').textContent = value === 'hit' ? '达到播放量破亿标准' : '未达到本次统计设定的破亿标准'
   }
