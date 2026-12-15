@@ -47,3 +47,9 @@ button.chart-row:hover, button.chart-row:focus-visible, button.chart-row.selecte
   .chart-row { min-height: 44px; }
   .news-copy h2 { font-size: clamp(2.2rem, 9vw, 3.5rem); }
 }
+
+.report-note, .report-sources { padding: clamp(2.5rem, 6vw, 5rem) max(7vw, calc((100vw - 1200px)/2)); }
+.report-note p:not(.news-kicker), .report-sources p:not(.news-kicker) { max-width: 58rem; line-height: 1.8; }
+.report-note a, .report-sources a { color: inherit; text-underline-offset: .2em; }
+.report-sources h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+.report-sources li { margin: .6rem 0; }

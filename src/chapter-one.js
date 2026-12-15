@@ -1,6 +1,7 @@
 // 第一章问卷按原始统计的 28 份样本展示。
 const N = 28
-const pct = n => String(Number((n * 100 / N).toFixed(2))) + '%'
+const exactPct = n => Number((n * 100 / N).toFixed(2))
+const pct = n => Math.round(n * 100 / N) + '%'
 const questions = {
   frequency: {
     number: 1, type: '单选题',
@@ -37,26 +38,23 @@ const questions = {
   }
 }
 
-const method = '本次项目组调查共收集28份问卷。部分观看相关题目包含未观看过红果AI漫剧的受访者回答，相关结果按原始问卷统计口径呈现，仅作为本次小样本调查的观察参考。'
-const source = key => {
-  const q = questions[key]
-  return '<p class="chapter-source">来源：项目组问卷第' + q.number + '题 · N=28 · ' + q.type + '</p>'
-}
+const source = () => '<p class="chapter-source">数据来源：项目组问卷调查</p>'
 const media = (provider, outlet, period, url) =>
   '<p class="chapter-source">数据提供方：' + provider + ' · 报道：<a href="' + url +
   '" target="_blank" rel="noopener noreferrer">' + outlet + ' ↗</a> · 统计时间：' + period + '</p>'
 
 function bars(key) {
-  const rows = questions[key].rows
+  const { rows, type } = questions[key]
   const first = rows[0]
   return '<div class="chapter-chart" data-question="' + key + '">' +
-    '<p class="chart-note">' + (key === 'frequency' ? '观看频率分布' : '受访者选择比例') + ' · 点击项目查看说明</p>' +
+    '<p class="chart-note">' + (key === 'frequency' ? '观看频率分布' : '多选题，各项比例之和可超过100%') + ' · 点击项目查看说明</p>' +
     '<div class="chapter-bars">' + rows.map(([name, n, , full], i) =>
       '<button type="button" class="chapter-bar' + (i === 0 ? ' selected' : '') + '" aria-pressed="' + (i === 0) +
-      '" data-option="' + i + '"><span class="bar-label">' + (full || name) + '</span><strong>' + pct(n) +
-      ' <small>· ' + n + '人</small></strong><span class="bar-track"><span style="width:' + pct(n) + '"></span></span></button>'
+      '" data-option="' + i + '" data-count="' + n + '" data-exact-percent="' + exactPct(n) + '"><span class="bar-label">' +
+      (full || name) + '</span><strong>' + pct(n) +
+      '</strong><span class="bar-track"><span style="width:' + exactPct(n) + '%"></span></span></button>'
     ).join('') + '</div><div class="chapter-detail" aria-live="polite"><strong>' + (first[3] || first[0]) +
-    ' · ' + first[1] + '人 · ' + pct(first[1]) + '</strong><p>' + first[2] + '</p></div></div>'
+    ' · 约' + pct(first[1]) + '</strong><p>' + first[2] + '</p></div>' + source() + '</div>'
 }
 
 export function chapterOne() {
@@ -94,20 +92,19 @@ export function chapterOne() {
   </section>
   <section class="news-panel ivory chapter-module" id="frequency"><div class="news-pair"><div class="news-copy">
     <p class="news-kicker">观看频率</p><h2>AI 漫剧离我们有多近？</h2>
-    <p>在项目组收集的 28 份问卷中，23 名受访者表示曾观看过红果平台的 AI 漫剧，11 名表示每周至少观看一次。</p>
-    <div class="key-figures"><div><strong>82.14%</strong><span>曾观看过 · 23 人</span></div><div><strong>39.29%</strong><span>每周至少一次 · 11 人</span></div></div>
-    <p>从偶然接触到频繁观看，本次样本呈现出不同程度的接触与使用情况。</p>${source('frequency')}
-    <p class="chapter-source">${method}</p>
+    <p>项目组的探索性调查显示，约82%的受访者曾观看过红果平台的 AI 漫剧，约39%表示每周至少观看一次。</p>
+    <div class="key-figures"><div><strong>约82%</strong><span>曾观看过</span></div><div><strong>约39%</strong><span>每周至少一次</span></div></div>
+    <p>从偶然接触到频繁观看，受访者呈现出不同程度的接触与使用情况。</p>
     </div>${bars('frequency')}</div><p class="chapter-bridge">那么，人们通常在什么时候打开这些故事？</p></section>
   <section class="news-panel wine chapter-module" id="scenes"><div class="news-pair"><div class="news-copy">
     <p class="news-kicker">观看场景</p><h2>AI 漫剧如何进入我们的日常？</h2>
-    <p>通勤路上、排队间隙、睡前的几分钟……“无固定场景，随机刷到就观看”是本次问卷中被选择最多的情境，通勤、排队等碎片化空隙和睡前放松也各有半数受访者选择。</p>
-    <p>相比专门安排时间追剧，AI 漫剧在这些回答中更多地表现为一种可以随时接触的娱乐内容。各场景可同时选择。</p>${source('scenes')}
+    <p>通勤路上、排队间隙、睡前的几分钟……“无固定场景，随机刷到就观看”以约64%的选择比例成为本次问卷中最多的情境，通勤、排队等碎片化空隙和睡前放松也各有约50%的受访者选择。</p>
+    <p>相比专门安排时间追剧，AI 漫剧在这些回答中更多地表现为一种可以随时接触的娱乐内容。各场景可同时选择。</p>
     </div>${bars('scenes')}</div><p class="chapter-bridge">在这些随手点开的故事中，哪些题材更受青睐？</p></section>
   <section class="news-panel ivory chapter-module" id="genres"><div class="news-pair"><div class="news-copy">
     <p class="news-kicker">题材偏好</p><h2>我们究竟爱看什么故事？</h2>
-    <p>重生、逆袭、打脸、豪门恩怨……在本次问卷中，逆袭爽文类题材获得最多选择，其次是现代都市、职场与豪门恩怨，古风言情与权谋类也具有一定吸引力。</p>
-    <p>鲜明的人物冲突、具有辨识度的故事设定和快速展开的情节，为观察这些题材提供了切入点。题材说明仅作一般性介绍。</p>${source('genres')}
+    <p>重生、逆袭、打脸、豪门恩怨……在本次问卷中，逆袭爽文类以约64%的选择比例居首，其次是现代都市、职场与豪门恩怨（约61%），古风言情与权谋类约占54%。</p>
+    <p>鲜明的人物冲突、具有辨识度的故事设定和快速展开的情节，为观察这些题材提供了切入点。题材说明仅作一般性介绍。</p>
     </div>${bars('genres')}</div></section>
   <section class="news-divider wine chapter-transition" id="chapter-one-end"><p class="news-kicker">CHAPTER 02 · 内容生产逻辑</p>
     <p>当不同类型的故事不断涌现，当娱乐可以随时获得，一个新的问题也随之出现——</p>
@@ -125,7 +122,7 @@ export function bindChapterOne() {
         b.setAttribute('aria-pressed', String(b === button))
       })
       const detail = chart.querySelector('.chapter-detail')
-      detail.querySelector('strong').textContent = (full || name) + ' · ' + n + '人 · ' + pct(n)
+      detail.querySelector('strong').textContent = (full || name) + ' · 约' + pct(n)
       detail.querySelector('p').textContent = description
     }))
   })
