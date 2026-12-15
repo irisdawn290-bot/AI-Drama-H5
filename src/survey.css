@@ -53,3 +53,12 @@ button.chart-row:hover, button.chart-row:focus-visible, button.chart-row.selecte
 .report-note a, .report-sources a { color: inherit; text-underline-offset: .2em; }
 .report-sources h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
 .report-sources li { margin: .6rem 0; }
+
+/* Keep the editorial hierarchy legible on the burgundy panels. */
+.wine .news-copy h2, .wine.news-divider h2 { color: #f5eddf; font-weight: 700; line-height: 1.23; }
+.wine .news-copy .news-kicker, .wine.news-divider .news-kicker { color: #f2aaa4; }
+.wine .news-copy > p:not(.news-kicker), .wine.news-divider > p:not(.news-kicker) { color: #e2d3c6; }
+.wine.news-divider h2 em { color: #f3a79e; }
+@media (max-width: 760px) {
+  .wine .news-copy h2, .wine.news-divider h2 { line-height: 1.28; }
+}

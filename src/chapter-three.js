@@ -81,8 +81,13 @@ export function chapterThree(chart, timeTool) {
     <p>《财经》引述 QuestMobile 数据，2026 年第三季度，红果免费短剧的月人均单日使用时长约 151 分钟，约 2.5 小时。统计覆盖红果免费短剧整体使用，无法单独归因于 AI 漫剧，也不表示每人连续观看这么久。</p>
     ${ref(links.time, '《财经》，2026-10-20 · QuestMobile，2026 年第三季度')}
     <div class="time-ring-tool"><div class="time-ring" id="lifeRing" role="img" aria-label="24小时示意圆环"><div><strong>24</strong><span>小时</span></div></div>
-    <div><h4>如果重新分配这段时间</h4><p class="three-note">酒红代表红果使用参照，金色代表所选活动，浅色代表其他时间。选择活动并调整分钟数，体验假设性的时间分配。</p>
+    <div><h4>如果重新分配这段时间</h4><p class="three-note">酒红代表红果使用参照，其他颜色代表各项活动，浅色代表其他时间。选择活动并调整分钟数，合计不超过 151 分钟。</p>
     <div class="three-choices" role="group" aria-label="选择生活活动">${['阅读','学习','运动','社交','休息'].map((v,i) => '<button type="button" data-life="' + v + '" aria-pressed="' + (i === 0) + '">' + v + '</button>').join('')}</div>
+    <ul class="life-legend" aria-label="时间圆环图例">
+      <li data-life-legend="redfruit">红果使用参照</li>
+      ${['阅读','学习','运动','社交','休息'].map(v => '<li data-life-legend="' + v + '">' + v + '</li>').join('')}
+      <li data-life-legend="other">其他时间</li>
+    </ul>
     <label class="life-range">分配给<span id="lifeName">阅读</span> <output id="lifeMinutes">30</output> 分钟
     <input type="range" id="lifeRange" min="0" max="151" value="30" step="1"></label>
     <p id="lifeStatus" aria-live="polite">红果使用参照剩余 121 分钟，阅读 30 分钟，其他时间 1289 分钟。</p>
@@ -172,23 +177,49 @@ export function bindChapterThree() {
   }))
   const range = document.querySelector('#lifeRange')
   let activity = '阅读'
+  const activities = ['阅读', '学习', '运动', '社交', '休息']
+  const allocations = Object.fromEntries(activities.map(name => [name, name === '阅读' ? 30 : 0]))
   function updateLife() {
     if (!range) return
-    const minutes = Number(range.value), remaining = 151 - minutes
+    const total = activities.reduce((sum, name) => sum + allocations[name], 0)
+    const remaining = 151 - total
     document.querySelector('#lifeName').textContent = activity
-    document.querySelector('#lifeMinutes').textContent = minutes
+    document.querySelector('#lifeMinutes').textContent = allocations[activity]
+    range.max = String(151 - (total - allocations[activity]))
+    range.value = String(allocations[activity])
     const ring = document.querySelector('#lifeRing')
-    ring.style.setProperty('--remaining', remaining / 1440 * 100 + '%')
-    ring.style.setProperty('--activity', 151 / 1440 * 100 + '%')
-    ring.setAttribute('aria-label', '24小时示意，红果使用参照剩余' + remaining + '分钟，' + activity + minutes + '分钟，其他1289分钟')
-    document.querySelector('#lifeStatus').textContent = '红果使用参照剩余 ' + remaining + ' 分钟，' + activity + ' ' + minutes + ' 分钟，其他时间 1289 分钟。'
+    const colors = ['#a52b42', ...activities.map(name => {
+      const button = document.querySelector('[data-life="' + name + '"]')
+      return getComputedStyle(button).getPropertyValue('--life-color').trim()
+    }), '#d9cbb8']
+    const durations = [remaining, ...activities.map(name => allocations[name]), 1289]
+    let position = 0, selectedStart = 0, selectedEnd = 0
+    const stops = durations.map((duration, i) => {
+      const start = position / 1440 * 100
+      position += duration
+      const end = position / 1440 * 100
+      if (i === activities.indexOf(activity) + 1) { selectedStart = start; selectedEnd = end }
+      return colors[i] + ' ' + start + '% ' + end + '%'
+    })
+    ring.style.setProperty('--ring-stops', stops.join(', '))
+    ring.style.setProperty('--selected-start', selectedStart + '%')
+    ring.style.setProperty('--selected-end', selectedEnd + '%')
+    ring.style.setProperty('--selected-color', colors[activities.indexOf(activity) + 1])
+    const allocated = activities.filter(name => allocations[name] > 0).map(name => name + ' ' + allocations[name] + ' 分钟')
+    const status = ['红果使用参照剩余 ' + remaining + ' 分钟', ...allocated, '其他时间 1289 分钟'].join('，') + '。'
+    ring.setAttribute('aria-label', '24 小时时间分配。' + status)
+    document.querySelector('#lifeStatus').textContent = status
+    document.querySelectorAll('[data-life-legend]').forEach(el => el.classList.toggle('is-selected', el.dataset.lifeLegend === activity))
   }
   document.querySelectorAll('[data-life]').forEach(button => button.addEventListener('click', () => {
     activity = button.dataset.life
     document.querySelectorAll('[data-life]').forEach(b => b.setAttribute('aria-pressed', String(b === button)))
     updateLife()
   }))
-  range?.addEventListener('input', updateLife)
+  range?.addEventListener('input', () => {
+    allocations[activity] = Number(range.value)
+    updateLife()
+  })
   updateLife()
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {

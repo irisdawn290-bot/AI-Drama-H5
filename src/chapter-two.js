@@ -107,9 +107,17 @@ export function chapterTwo(survey) {
     ${kicker('05 · INDUSTRY COMPETITION')}<h2>低成本，就意味着高收益吗？</h2>
     <div class="chapter-two-prose"><h3>故事越来越多，爆款却没有那么容易。</h3>
     <p>AI 工具为更多团队提供了进入制作环节的机会。作品供给增加，获得大量关注仍面临竞争。</p></div>
-    <div class="market-stat"><strong>6 万部中的 96 部</strong><p>据新快报转引 DataEye-ADX 行业版，2025 年上线约 6 万部漫剧，其中 96 部播放量破亿，约占 0.16%。</p>
-    <div class="tile-grid" id="marketTiles" data-selected="hit" aria-hidden="true">${Array.from({length:625}, (_, i) => '<i' + (i === 312 ? ' class="tile-hit"' : '') + '></i>').join('')}</div>
-    <p class="chapter-source">示意图按约 96 部为一格汇总，亮格代表约 96 部达到破亿标准的作品，其他格代表其余作品。点击图格或下方选项查看统计分类。</p>
+    <div class="market-stat"><div class="market-metrics">
+      <div><strong>约 6 万部</strong><span>2025 年上线漫剧</span></div>
+      <div><strong>96 部</strong><span>播放量破亿</span></div>
+      <div class="market-ratio"><strong>0.16%</strong><span>约占上线总量</span></div>
+    </div><p>据新快报转引 DataEye-ADX 行业版，2025 年上线约 6 万部漫剧，其中 96 部播放量破亿，约占 0.16%。</p>
+    <div class="market-scale" id="marketTiles" data-selected="hit" role="img" aria-label="实际比例示意：达到破亿标准约占 0.16%">
+      <div class="market-track"><i></i></div><div class="market-scale-labels"><span>0%</span><span>全部上线作品</span><span>100%</span></div>
+    </div>
+    <div class="market-zoom" aria-label="局部放大示意，0 至 1%，其中约 0.16%">
+      <span>局部放大示意 · 0—1%</span><div class="market-zoom-track"><i></i></div><b>0.16%</b>
+    </div>
     <div class="tile-controls" role="group" aria-label="查看播放量分类"><button type="button" data-category="hit" aria-pressed="true">达到破亿标准</button><button type="button" data-category="other" aria-pressed="false">其余作品</button></div>
     <p id="tileStatus" aria-live="polite">达到播放量破亿标准</p>
     <p>这里的 0.16% 仅指播放量破亿的比例，不能据此判断盈利率或行业成功率。</p>
@@ -189,5 +197,4 @@ export function bindChapterTwo() {
     document.querySelector('#tileStatus').textContent = value === 'hit' ? '达到播放量破亿标准' : '未达到本次统计设定的破亿标准'
   }
   controls.forEach(b => b.addEventListener('click', () => category(b.dataset.category)))
-  grid?.addEventListener('click', event => { if (event.target.tagName === 'I') category(event.target.classList.contains('tile-hit') ? 'hit' : 'other') })
 }

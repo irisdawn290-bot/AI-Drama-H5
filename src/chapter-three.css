@@ -30,8 +30,13 @@
 .three-more summary { cursor: pointer; font-weight: 600; }
 .three-more .survey-chart { margin: 1.2rem 0; }
 .time-ring-tool { display: grid; grid-template-columns: minmax(160px, .75fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; margin: 2rem 0; }
-.time-ring { width: min(100%, 260px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; margin: auto;
-  background: conic-gradient(#a52b42 0 var(--remaining, 8.4%), #d18a44 var(--remaining, 8.4%) var(--activity, 10.486%), #d9cbb8 var(--activity, 10.486%) 100%); }
+.time-ring { position: relative; width: min(100%, 260px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; margin: auto;
+  background: conic-gradient(var(--ring-stops, #a52b42 0 8.4%, #386d70 8.4% 10.486%, #d9cbb8 10.486% 100%)); }
+.time-ring::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(transparent 0 var(--selected-start, 0%), var(--selected-color, transparent) var(--selected-start, 0%) var(--selected-end, 0%), transparent var(--selected-end, 0%) 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0); }
+
 .time-ring > div { width: 68%; aspect-ratio: 1; background: var(--paper); border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--ink); }
 .time-ring strong { font: 700 3rem/1 var(--serif); }
 .life-range { display: block; font-weight: 600; }
@@ -69,3 +74,18 @@
 @media (prefers-reduced-motion: reduce) {
   .will-reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* Activity colors are shared by controls, the legend and the time ring. */
+[data-life="阅读"], [data-life-legend="阅读"] { --life-color: #386d70; }
+[data-life="学习"], [data-life-legend="学习"] { --life-color: #91601f; }
+[data-life="运动"], [data-life-legend="运动"] { --life-color: #49648c; }
+[data-life="社交"], [data-life-legend="社交"] { --life-color: #785172; }
+[data-life="休息"], [data-life-legend="休息"] { --life-color: #536b41; }
+[data-life-legend="redfruit"] { --life-color: #a52b42; }
+[data-life-legend="other"] { --life-color: #d9cbb8; }
+.time-ring-tool [data-life] { color: var(--life-color); border-color: var(--life-color); }
+.time-ring-tool [data-life][aria-pressed="true"] { background: var(--life-color); color: #fff7e9; border-color: var(--life-color); }
+.life-legend { display: flex; flex-wrap: wrap; gap: .45rem .85rem; list-style: none; padding: 0; margin: .9rem 0; font-size: .78rem; }
+.life-legend li { display: flex; align-items: center; gap: .35rem; border-bottom: 2px solid transparent; padding: .15rem 0; }
+.life-legend li::before { content: ''; width: .7rem; height: .7rem; border-radius: 50%; background: var(--life-color); border: 1px solid #796b6044; }
+.life-legend .is-selected { border-bottom-color: var(--life-color); font-weight: 700; }
