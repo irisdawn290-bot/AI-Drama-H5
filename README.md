@@ -1,19 +1,26 @@
-# AI Drama H5 · 第一章原型
+# 谁在制造我们的快乐？
 
-这是「谁在制造我们的快乐？」AI 漫剧新闻 H5 的首版可运行原型，当前包含沉浸式开场、Chapter 01「AI 漫剧热潮与用户观看现象」、暗黑酒红 × 暖象牙白视觉、环绕式虚构短剧封面墙、观看时间计算器、待替换视觉素材占位、滚动显现与进度条、可键盘/鼠标/触摸操作的观看动作卡片、移动端与桌面端响应式布局，以及 `prefers-reduced-motion` 无障碍降级。
+AI 漫剧融合新闻 H5，包含观看现象、内容生产与观看之后三个连续板块。
 
 ## 本地预览
 
-需要 Node.js 18+：
+需要 Node.js 20 或更新版本。
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-然后打开终端提示的本地地址（通常是 `http://localhost:5173`）。生产构建检查：`npm run build`，再运行 `npm run preview`。
+打开终端显示的地址。发布构建：`npm run build`；预览构建结果：`npm run preview`。
 
-## 数据与内容边界
+## 问卷图表
 
-所有问卷数字、引语、章节文字和“资料说明”都是为了站位而写的 fictional placeholder，不代表真实统计、采访或新闻事实。数据集中在 `src/main.js` 的 `MOCK_DATA`，接入真实问卷时只替换该对象，并为每项数据补充真实来源和采集时间。观看时间计算器只根据读者输入估算，不是问卷或平台统计。真正的预览入口是 Vite 的 `index.html` → `src/main.js` → `src/styles.css`；独立的 `preview.html` 已删除，避免误导。可替换素材集中在 `public/assets/`。本环境当前未提供可调用的 ImageGen 工具，因此首版影墙采用 CSS 生成的虚构视觉占位，后续可直接替换为授权图片。本仓库目前未配置公开部署。
+`src/survey.js` 保存问卷统计人数、说明和图表文案。数据来自项目组提供的问卷星统计截图，有效样本 28 份。单选图按人数分配圆环；多选图可点选项目，圆环表示该项选择人数占 28 人的比例，其余为未选择该项的人数。多选各项比例之和可以超过 100%。
 
+`src/survey.css` 控制图表与正文的响应式布局。`scripts/render-news.mjs` 在开发和构建前生成包含正文与图表的 HTML；交互增强位于 `src/main.js`。正文和初始图表无需等待脚本执行即可显示。
+
+## 发布
+
+`main` 分支更新后，`.github/workflows/deploy-pages.yml` 构建并发布到 GitHub Pages。仓库的 Settings → Pages → Build and deployment → Source 需选择 GitHub Actions。发布结果以 Actions 中的部署记录为准。
+
+观看时间计算器使用读者输入进行估算，不属于问卷统计。
