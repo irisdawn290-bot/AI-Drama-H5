@@ -3,7 +3,7 @@ import { covers } from '../src/covers.js'
 import { newsMarkup } from '../src/survey.js'
 
 const posters = covers.map(([title, genre], index) =>
-  '<button class="cover-card cover-' + index + '" type="button" data-cover-index="' + index + '" aria-label="虚构封面：' + title + '" style="--poster-image:url(./assets/drama-posters/poster-' + String(index + 1).padStart(2, '0') + '.jpg)">' +
+  '<button class="cover-card cover-' + index + '" type="button" data-cover-index="' + index + '" data-poster-src="./assets/drama-posters/poster-' + String(index + 1).padStart(2, '0') + '.jpg" aria-label="虚构封面：' + title + '">' +
   '<span>虚构封面</span><strong>' + title + '</strong><i>' + genre + ' · AI 漫剧视觉示意</i></button>'
 ).join('')
 
@@ -32,3 +32,4 @@ const html = `<!doctype html>
 <script type="module" src="./src/main.js"></script></body></html>`
 
 await writeFile(new URL('../index.html', import.meta.url), html, 'utf8')
+

@@ -15,10 +15,11 @@ npm run dev
 
 ## 项目结构
 
-`src/theme.css` 集中管理新版颜色、字体和页面视觉规则。`assets/drama-posters/` 中的 `poster-01.jpg` 至 `poster-24.jpg` 对应首页封面墙，均为原创 AI 生成的虚构示意，不对应真实上线作品。替换单张封面时保留文件名即可。
+`src/theme.css` 集中管理新版颜色、字体和页面视觉规则。`public/assets/drama-posters/` 中的 `poster-01.jpg` 至 `poster-24.jpg` 对应首页封面墙，均为原创 AI 生成的虚构示意，不对应真实上线作品。替换单张封面时保留文件名即可。
 
 新闻数据、引用和来源说明保留在各章节模块中。时间计算器及其它互动只反映读者自己的操作，不会写入全站投票。
 
 ## 发布
 
 合并到 `main` 分支后的更新由 GitHub Actions 构建并部署到 GitHub Pages。
+

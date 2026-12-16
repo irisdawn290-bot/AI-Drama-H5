@@ -23,6 +23,13 @@ updateProgress()
 
 const wall = document.querySelector('#coverWall')
 const covers = [...document.querySelectorAll('.cover-card')]
+// CSS URLs stored inside custom properties resolve against the emitting stylesheet.
+// Resolve each public poster against the current page URL so both Vite preview and
+// the GitHub Pages project subpath load the same local image assets.
+covers.forEach(cover => {
+  const poster = cover.dataset.posterSrc
+  if (poster) cover.style.setProperty('--poster-image', `url("${new URL(poster, window.location.href).href}")`)
+})
 let active = 0
 function focusCover(index) {
   active = (index + covers.length) % covers.length
@@ -94,3 +101,4 @@ function updateTime() {
 hours?.addEventListener('input', updateTime)
 days?.addEventListener('input', updateTime)
 updateTime()
+
