@@ -3,14 +3,14 @@ import { covers } from '../src/covers.js'
 import { newsMarkup } from '../src/survey.js'
 
 const posters = covers.map(([title, genre], index) =>
-  '<button class="cover-card cover-' + index + '" type="button" data-cover-index="' + index + '" aria-label="虚构封面：' + title + '">' +
+  '<button class="cover-card cover-' + index + '" type="button" data-cover-index="' + index + '" aria-label="虚构封面：' + title + '" style="--poster-image:url(./assets/drama-posters/poster-' + String(index + 1).padStart(2, '0') + '.jpg)">' +
   '<span>虚构封面</span><strong>' + title + '</strong><i>' + genre + ' · AI 漫剧视觉示意</i></button>'
 ).join('')
 
 const html = `<!doctype html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#160c11">
+<meta name="theme-color" content="#F5F4EF">
 <meta name="description" content="谁在制造我们的快乐？AI 漫剧热潮背后的流量、创作与注意力">
 <title>谁在制造我们的快乐？｜AI 漫剧观察</title>
 <link rel="stylesheet" href="./src/styles.css">
@@ -19,6 +19,7 @@ const html = `<!doctype html>
 <link rel="stylesheet" href="./src/chapter-one.css">
 <link rel="stylesheet" href="./src/chapter-two.css">
 <link rel="stylesheet" href="./src/chapter-three.css">
+<link rel="stylesheet" href="./src/theme.css">
 </head><body>
 <header class="topbar"><div class="progress"><span id="progressBar"></span></div><span class="top-note">AI 漫剧观察</span></header>
 <main><section class="opening scene" id="opening"><div class="opening-noise"></div>

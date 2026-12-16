@@ -1,26 +1,24 @@
-# 谁在制造我们的快乐？
+# AI 漫剧融合新闻 H5
 
-AI 漫剧融合新闻 H5，包含观看现象、内容生产与观看之后三个连续板块。
+这是一个连续阅读的互动新闻专题，包含观看现象、内容生产和观看之后三个板块。现阶段使用暖白底色、克莱因蓝与活力橙的新闻杂志视觉系统，首页有 24 张独立的原创虚构封面。
 
 ## 本地预览
 
-需要 Node.js 20 或更新版本。
+需要 Node.js 18 或更新版本。
 
 ```bash
-npm ci
+npm install
 npm run dev
 ```
 
-打开终端显示的地址。发布构建：`npm run build`；预览构建结果：`npm run preview`。
+生产构建可用 `npm run build`，本地查看构建结果可用 `npm run preview`。
 
-## 问卷图表
+## 项目结构
 
-`src/survey.js` 保存问卷统计人数、说明和图表文案。数据来自项目组提供的问卷星统计截图，有效样本 28 份。单选图按人数分配圆环；多选图可点选项目，圆环表示该项选择人数占 28 人的比例，其余为未选择该项的人数。多选各项比例之和可以超过 100%。
+`src/theme.css` 集中管理新版颜色、字体和页面视觉规则。`assets/drama-posters/` 中的 `poster-01.jpg` 至 `poster-24.jpg` 对应首页封面墙，均为原创 AI 生成的虚构示意，不对应真实上线作品。替换单张封面时保留文件名即可。
 
-`src/survey.css` 控制图表与正文的响应式布局。`scripts/render-news.mjs` 在开发和构建前生成包含正文与图表的 HTML；交互增强位于 `src/main.js`。正文和初始图表无需等待脚本执行即可显示。
+新闻数据、引用和来源说明保留在各章节模块中。时间计算器及其它互动只反映读者自己的操作，不会写入全站投票。
 
 ## 发布
 
-`main` 分支更新后，`.github/workflows/deploy-pages.yml` 构建并发布到 GitHub Pages。仓库的 Settings → Pages → Build and deployment → Source 需选择 GitHub Actions。发布结果以 Actions 中的部署记录为准。
-
-观看时间计算器使用读者输入进行估算，不属于问卷统计。
+合并到 `main` 分支后的更新由 GitHub Actions 构建并部署到 GitHub Pages。
