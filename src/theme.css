@@ -36,11 +36,11 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .opening {
   background: radial-gradient(ellipse at 50% 48%, #fff 0, #f5f4ef 43%, #dce4fa 100%);
 }
-.opening:after { background: linear-gradient(90deg, rgba(245,244,239,.38), transparent 20% 80%, rgba(245,244,239,.38)); }
+.opening:after { background: linear-gradient(90deg, rgba(245,244,239,.12), transparent 14% 86%, rgba(245,244,239,.12)); }
 .opening:before {
   z-index: 3;
-  background: radial-gradient(ellipse at center, rgba(245,244,239,.97) 0 19%,
-    rgba(245,244,239,.89) 30%, rgba(245,244,239,.5) 43%, transparent 61%);
+  background: radial-gradient(ellipse 43% 37% at center, rgba(245,244,239,.94) 0 30%,
+    rgba(245,244,239,.78) 52%, rgba(245,244,239,.3) 78%, transparent 100%);
 }
 .opening-noise { display: none; }
 .opening-copy {
@@ -242,3 +242,4 @@ button.chart-row:hover, button.chart-row:focus-visible, button.chart-row.selecte
     animation: none !important; transition-duration: .01ms !important;
   }
 }
+
