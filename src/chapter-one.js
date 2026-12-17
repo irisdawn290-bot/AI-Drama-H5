@@ -76,7 +76,7 @@ export function chapterOne() {
       </div></div>
   </section>
   <section class="news-panel wine chapter-module"><div class="news-pair"><div class="news-copy">
-    <p class="news-kicker">行业现象 · 使用时长</p><h2>娱乐时间向头部平台集中</h2>
+    <p class="news-kicker">行业现象 · 使用时长</p><h2>娱乐时间向<span class="title-highlight">头部平台</span>集中</h2>
     <p>在中国使用时长排名前 50 的 App 中，字节系应用占 41.8%。同期红果短剧的月度总使用时长同比增长 182%。</p>
     <p>月度总使用时长反映平台整体使用量，不能直接推算个人观看时长的增长。</p>
     ${media('野村证券', '新浪财经 2026 年 10 月 29 日', '2026 年 8 月，按年比较', 'https://finance.sina.cn/hkstock/gggd/2026-10-29/detail-iniwwpnz5326734.d.html?vt=4')}
@@ -127,3 +127,4 @@ export function bindChapterOne() {
     }))
   })
 }
+

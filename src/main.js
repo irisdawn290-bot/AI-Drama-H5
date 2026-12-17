@@ -30,6 +30,35 @@ covers.forEach(cover => {
   const poster = cover.dataset.posterSrc
   if (poster) cover.style.setProperty('--poster-image', `url("${new URL(poster, window.location.href).href}")`)
 })
+const posterDialog = document.querySelector('#posterDialog')
+const photoDialog = document.createElement('dialog')
+photoDialog.className = 'photo-dialog'
+photoDialog.setAttribute('aria-label', '新闻图片预览')
+photoDialog.innerHTML = '<form method="dialog"><button class="poster-dialog-close" aria-label="关闭图片预览">×</button></form><img alt="">'
+document.body.append(photoDialog)
+photoDialog.addEventListener('click', event => { if (event.target === photoDialog) photoDialog.close() })
+const sceneDialog = document.createElement('dialog')
+sceneDialog.className = 'scene-dialog'
+sceneDialog.setAttribute('aria-label', '模拟分镜放大预览')
+sceneDialog.innerHTML = '<form method="dialog"><button class="poster-dialog-close" aria-label="关闭分镜预览">×</button></form><div class="scene-dialog-art"></div><p>模拟分镜示意 · 非实时 AI 生成</p>'
+document.body.append(sceneDialog)
+sceneDialog.addEventListener('click', event => { if (event.target === sceneDialog) sceneDialog.close() })
+document.querySelector('#sceneIllustration')?.addEventListener('click', () => {
+  sceneDialog.querySelector('.scene-dialog-art').innerHTML = document.querySelector('#sceneIllustration').innerHTML
+  sceneDialog.showModal()
+})
+document.querySelectorAll('.three-photo img').forEach(image => {
+  image.tabIndex = 0
+  image.setAttribute('role', 'button')
+  image.setAttribute('aria-label', '放大查看新闻图片')
+  const open = () => {
+    photoDialog.querySelector('img').src = image.currentSrc || image.src
+    photoDialog.querySelector('img').alt = image.alt
+    photoDialog.showModal()
+  }
+  image.addEventListener('click', open)
+  image.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open() } })
+})
 let active = 0
 function focusCover(index) {
   active = (index + covers.length) % covers.length
@@ -68,9 +97,20 @@ function finishDrag(event) {
 wall?.addEventListener('pointerup', finishDrag)
 wall?.addEventListener('pointercancel', finishDrag)
 covers.forEach((cover, index) => cover.addEventListener('click', () => {
-  if (!moved) focusCover(index)
+  if (!moved) {
+    focusCover(index)
+    if (posterDialog) {
+      const image = posterDialog.querySelector('img')
+      image.src = new URL(cover.dataset.posterSrc, window.location.href).href
+      image.alt = '虚构 AI 漫剧封面：' + cover.querySelector('strong').textContent
+      posterDialog.querySelector('h2').textContent = cover.querySelector('strong').textContent
+      posterDialog.querySelector('.poster-dialog-genre').textContent = cover.querySelector('i').textContent
+      posterDialog.showModal()
+    }
+  }
   moved = false
 }))
+posterDialog?.addEventListener('click', event => { if (event.target === posterDialog) posterDialog.close() })
 
 const journey = document.querySelector('#startJourney')
 journey?.addEventListener('click', event => {
@@ -101,4 +141,36 @@ function updateTime() {
 hours?.addEventListener('input', updateTime)
 days?.addEventListener('input', updateTime)
 updateTime()
+
+// One-time reveals add rhythm without making content depend on repeated scroll callbacks.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const revealItems = document.querySelectorAll('.news-copy h2, .news-copy > p:not(.news-kicker), .industry-figures, .survey-chart, .chapter-two .scene-lab, .chapter-two .efficiency-tool, .chapter-two .industry-layout, .comparison-table')
+  const animateFigures = root => root.querySelectorAll('.industry-number strong, .industry-compare strong, .market-metrics strong, .ip-stat strong').forEach(node => {
+    const match = node.textContent.trim().match(/^([\d,.]+)(.*)$/)
+    if (!match || node.dataset.counted) return
+    node.dataset.counted = 'true'
+    const finalValue = Number(match[1].replace(/,/g, ''))
+    const suffix = match[2]
+    const startTime = performance.now()
+    const duration = 620
+    const tick = now => {
+      const p = Math.min(1, (now - startTime) / duration)
+      const eased = 1 - Math.pow(1 - p, 3)
+      const value = finalValue * eased
+      const decimals = /\.\d/.test(match[1]) ? 1 : 0
+      node.textContent = value.toFixed(decimals) + suffix
+      if (p < 1) requestAnimationFrame(tick)
+      else node.textContent = match[1] + suffix
+    }
+    requestAnimationFrame(tick)
+  })
+  const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('scroll-revealed'); animateFigures(entry.target); revealObserver.unobserve(entry.target) }
+  }), { threshold: .12, rootMargin: '0px 0px -5% 0px' })
+  revealItems.forEach((element, index) => {
+    element.style.setProperty('--reveal-delay', Math.min(index % 4, 3) * 70 + 'ms')
+    element.classList.add('scroll-reveal')
+    revealObserver.observe(element)
+  })
+} else document.querySelectorAll('.scroll-reveal').forEach(element => element.classList.add('scroll-revealed'))
 

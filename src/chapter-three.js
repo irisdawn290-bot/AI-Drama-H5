@@ -80,7 +80,12 @@ export function chapterThree(chart, timeTool) {
     <div class="three-block"><h3>时间去哪了？</h3>
     <p>《财经》引述 QuestMobile 数据，2026 年第三季度，红果免费短剧的月人均单日使用时长约 151 分钟，约 2.5 小时。统计覆盖红果免费短剧整体使用，无法单独归因于 AI 漫剧，也不表示每人连续观看这么久。</p>
     ${ref(links.time, '《财经》，2026-10-20 · QuestMobile，2026 年第三季度')}
-    <div class="time-ring-tool"><div class="time-ring" id="lifeRing" role="img" aria-label="24小时示意圆环"><div><strong>24</strong><span>小时</span></div></div>
+    <div class="time-ring-tool"><div class="time-ring" id="lifeRing" role="img" aria-label="24 小时时间分配示意圆环">
+      <svg class="time-ring-svg" viewBox="0 0 240 240" aria-hidden="true"><g transform="rotate(-90 120 120)">
+        <circle class="ring-segment" data-ring="redfruit" cx="120" cy="120" r="95" pathLength="1440" />
+        ${['阅读','学习','运动','社交','休息'].map(v => '<circle class="ring-segment" data-ring="' + v + '" cx="120" cy="120" r="95" pathLength="1440" />').join('')}
+        <circle class="ring-segment" data-ring="other" cx="120" cy="120" r="95" pathLength="1440" />
+      </g></svg><div class="ring-center"><strong>24</strong><span>小时</span></div></div>
     <div><h4>如果重新分配这段时间</h4><p class="three-note">酒红代表红果使用参照，其他颜色代表各项活动，浅色代表其他时间。选择活动并调整分钟数，合计不超过 151 分钟。</p>
     <div class="three-choices" role="group" aria-label="选择生活活动">${['阅读','学习','运动','社交','休息'].map((v,i) => '<button type="button" data-life="' + v + '" aria-pressed="' + (i === 0) + '">' + v + '</button>').join('')}</div>
     <ul class="life-legend" aria-label="时间圆环图例">
@@ -193,18 +198,15 @@ export function bindChapterThree() {
       return getComputedStyle(button).getPropertyValue('--life-color').trim()
     }), '#d9cbb8']
     const durations = [remaining, ...activities.map(name => allocations[name]), 1289]
-    let position = 0, selectedStart = 0, selectedEnd = 0
-    const stops = durations.map((duration, i) => {
-      const start = position / 1440 * 100
+    let position = 0
+    const segments = [...ring.querySelectorAll('.ring-segment')]
+    segments.forEach((segment, i) => {
+      const duration = durations[i]
+      segment.style.strokeDasharray = duration + ' ' + (1440 - duration)
+      segment.style.strokeDashoffset = String(-position)
+      segment.style.stroke = colors[i]
       position += duration
-      const end = position / 1440 * 100
-      if (i === activities.indexOf(activity) + 1) { selectedStart = start; selectedEnd = end }
-      return colors[i] + ' ' + start + '% ' + end + '%'
     })
-    ring.style.setProperty('--ring-stops', stops.join(', '))
-    ring.style.setProperty('--selected-start', selectedStart + '%')
-    ring.style.setProperty('--selected-end', selectedEnd + '%')
-    ring.style.setProperty('--selected-color', colors[activities.indexOf(activity) + 1])
     const allocated = activities.filter(name => allocations[name] > 0).map(name => name + ' ' + allocations[name] + ' 分钟')
     const status = ['红果使用参照剩余 ' + remaining + ' 分钟', ...allocated, '其他时间 1289 分钟'].join('，') + '。'
     ring.setAttribute('aria-label', '24 小时时间分配。' + status)
@@ -221,6 +223,13 @@ export function bindChapterThree() {
     updateLife()
   })
   updateLife()
+  const ring = document.querySelector('#lifeRing')
+  if (ring && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ringObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { ring.classList.add('is-visible'); ringObserver.disconnect() }
+    }), { threshold: .25 })
+    ringObserver.observe(ring)
+  } else ring?.classList.add('is-visible')
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('is-seen'); observer.unobserve(entry.target) }
@@ -228,3 +237,4 @@ export function bindChapterThree() {
     document.querySelectorAll('[data-finale-reveal], .three-block').forEach(el => { el.classList.add('will-reveal'); observer.observe(el) })
   }
 }
+

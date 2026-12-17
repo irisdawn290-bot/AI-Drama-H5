@@ -27,7 +27,7 @@ const html = `<!doctype html>
 <div class="opening-copy"><p class="kicker">融合新闻 · AI 漫剧观察</p>
 <h1>谁在制造我们的快乐？</h1><p class="hero-subtitle">AI 漫剧热潮背后的流量、创作与注意力</p>
 <a class="start-journey" href="#viewing" id="startJourney">开启短剧之旅 <span aria-hidden="true">→</span></a></div>
-</section>${newsMarkup()}</main>
+</section><dialog class="poster-dialog" id="posterDialog" aria-label="虚构漫剧封面预览"><form method="dialog"><button class="poster-dialog-close" aria-label="关闭封面预览">×</button></form><img alt=""><div><p class="poster-dialog-label">原创示意素材 · 虚构作品</p><h2></h2><p class="poster-dialog-genre"></p></div></dialog>${newsMarkup()}</main>
 <footer class="footer"><span>AI 漫剧观察</span><a href="#opening">回到开头 ↑</a></footer>
 <script type="module" src="./src/main.js"></script></body></html>`
 
