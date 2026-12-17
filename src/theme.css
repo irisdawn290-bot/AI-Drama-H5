@@ -364,7 +364,7 @@ button.chart-row:hover, button.chart-row:focus-visible, button.chart-row.selecte
 .scroll-revealed .survey-pie { transform: scale(1) rotate(0); }
 @keyframes data-arrive { from { opacity: .35; transform: translateY(7px); } to { opacity: 1; transform: none; } }
 @media (max-width: 760px) {
-  .opening-copy { width: min(88vw, 34rem); padding: 1rem .85rem; border-radius: 6px; }
+  .opening-copy { width: min(76vw, 34rem); padding: 1rem .85rem; border-radius: 6px; }
   .cover-wall { perspective: 900px; }
   .opening .cover-card { display: flex !important; width: clamp(70px,16vw,94px); height: clamp(112px,25vw,146px); padding: .45rem .35rem; }
   .opening .cover-card strong { font-size: .77rem; }
