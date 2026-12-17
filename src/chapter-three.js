@@ -55,10 +55,10 @@ const modes = [
 
 export function chapterThree(chart, timeTool) {
   return `
-  <section class="news-divider wine three-intro" id="after">${tag('CHAPTER 03 · 观看之后')}
-    <h2>当故事可以无限生成，<em>我们会失去什么？</em></h2>
-    <p>从观看体验到创作边界，AI 漫剧带来的不只是效率革命。</p>
-    <a class="chapter-link" href="#audience">进入观众视角 →</a>
+  <section class="news-divider editorial-opener opener-three three-intro" id="after">
+    ${tag('03 / 观看之后 · ATTENTION / AUTHORSHIP / RIGHTS')}<span class="opener-index" aria-hidden="true">03</span>
+    <div class="opener-heading"><h2>当故事可以无限生成，<br><em>我们会失去什么？</em></h2><p>从观看体验到创作边界，AI 漫剧带来的不只是效率革命。</p><a class="chapter-link" href="#audience">继续阅读观看之后 →</a></div>
+    <aside class="aftermath-composition" aria-label="观看之后的三个观察方向"><span>FIELD / 03</span><div><b>01</b><strong>注意力</strong><small>WATCHING</small></div><div><b>02</b><strong>创作空间</strong><small>AUTHORSHIP</small></div><div><b>03</b><strong>肖像边界</strong><small>RIGHTS</small></div><i aria-hidden="true"></i></aside>
   </section>
   <section class="three-section ivory" id="audience"><div class="three-inner">
     ${tag('01 · THE AUDIENCE')}<h2>观众：我们为什么停不下来？</h2>
