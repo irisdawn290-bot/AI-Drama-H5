@@ -77,7 +77,7 @@ const timeTool = `  <section class="time-tool scene wine"><div class="time-grid"
     <div class="time-results" aria-live="polite"><div><strong id="weeklyHours">10</strong><span>小时 / 周</span></div>
       <div><strong id="monthlyHours">43</strong><span>小时 / 月（4.3 周）</span></div>
       <div><strong id="yearlyHours">520</strong><span>小时 / 年（52 周）</span></div>
-      <div class="day-result"><strong id="yearlyDays">21.7</strong><span>个 24 小时日 / 年</span></div></div></div></div></section>
+      <div class="day-result"><p class="day-core"><strong id="yearlyDays">21.7</strong><span>天</span></p><span>相当于一年中连续观看 <b id="yearlyDaysCopy">21.7</b> 个完整的 24 小时</span></div></div></div></div></section>
 `
 
 export function newsMarkup() {
@@ -118,3 +118,4 @@ export function bindCharts() {
     }))
   })
 }
+
