@@ -76,7 +76,16 @@ wall?.addEventListener('pointerdown', event => {
   moved = false
 })
 wall?.addEventListener('pointermove', event => {
-  if (start === null) return
+  if (start === null) {
+    if (event.pointerType === 'mouse') {
+      const rect = wall.getBoundingClientRect()
+      const nx = (event.clientX - rect.left) / rect.width - .5
+      const ny = (event.clientY - rect.top) / rect.height - .5
+      wall.style.setProperty('--view-y', (-nx * 5) + 'deg')
+      wall.style.setProperty('--view-x', (ny * 3) + 'deg')
+    }
+    return
+  }
   const delta = event.clientX - start
   if (Math.abs(delta) < 12) return
   moved = true
@@ -96,6 +105,7 @@ function finishDrag(event) {
 }
 wall?.addEventListener('pointerup', finishDrag)
 wall?.addEventListener('pointercancel', finishDrag)
+wall?.addEventListener('pointerleave', () => { if (start === null) { wall.style.setProperty('--view-y', '0deg'); wall.style.setProperty('--view-x', '0deg') } })
 covers.forEach((cover, index) => cover.addEventListener('click', () => {
   if (!moved) {
     focusCover(index)
@@ -137,10 +147,20 @@ function updateTime() {
   set('monthlyHours', Number((week * 4.3).toFixed(1)))
   set('yearlyHours', Number((week * 52).toFixed(1)))
   set('yearlyDays', (week * 52 / 24).toFixed(1))
+  set('yearlyDaysCopy', (week * 52 / 24).toFixed(1))
 }
 hours?.addEventListener('input', updateTime)
 days?.addEventListener('input', updateTime)
 updateTime()
+
+const editorialOpeners = [...document.querySelectorAll('.editorial-opener')]
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('art-director-motion')
+  const openerObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('is-entered'); openerObserver.unobserve(entry.target) }
+  }), { threshold: .18 })
+  editorialOpeners.forEach(section => openerObserver.observe(section))
+} else editorialOpeners.forEach(section => section.classList.add('is-entered'))
 
 // One-time reveals add rhythm without making content depend on repeated scroll callbacks.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
