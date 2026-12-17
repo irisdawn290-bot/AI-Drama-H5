@@ -59,8 +59,10 @@ function bars(key) {
 
 export function chapterOne() {
   return `
-  <section class="news-divider ivory" id="viewing"><p class="news-kicker">CHAPTER 01 · 观看现象</p>
-    <h2>全民进入“大红果”时代？</h2><p>AI 漫剧是如何进入我们的日常娱乐生活的？</p>
+  <section class="news-divider ivory editorial-opener opener-one" id="viewing">
+    <p class="news-kicker">01 / 观看现象 <span>FIELD NOTES · 01</span></p><span class="opener-index" aria-hidden="true">01</span>
+    <div class="opener-heading"><h2>全民进入<br>“大红果”时代？</h2><p>AI 漫剧是如何进入我们的日常娱乐生活的？</p></div>
+    <figure class="opener-visual opener-one-visual"><img src="./assets/drama-posters/poster-03.jpg" alt="虚构 AI 漫剧古风封面示意"><img src="./assets/drama-posters/poster-14.jpg" alt="虚构 AI 漫剧都市题材封面示意"><figcaption>虚构 AI 生成封面，仅作题材视觉示意</figcaption></figure>
   </section>
   <section class="news-panel ivory chapter-module" id="industry-phenomenon">
     <div class="news-pair"><div class="news-copy"><p class="news-kicker">行业现象</p><h2>那些突然刷屏的故事</h2>
@@ -106,9 +108,8 @@ export function chapterOne() {
     <p>重生、逆袭、打脸、豪门恩怨……在本次问卷中，逆袭爽文类以约64%的选择比例居首，其次是现代都市、职场与豪门恩怨（约61%），古风言情与权谋类约占54%。</p>
     <p>鲜明的人物冲突、具有辨识度的故事设定和快速展开的情节，为观察这些题材提供了切入点。题材说明仅作一般性介绍。</p>
     </div>${bars('genres')}</div></section>
-  <section class="news-divider wine chapter-transition" id="chapter-one-end"><p class="news-kicker">CHAPTER 02 · 内容生产逻辑</p>
-    <p>当不同类型的故事不断涌现，当娱乐可以随时获得，一个新的问题也随之出现——</p>
-    <h2>这么多故事，究竟是如何被生产出来的？</h2><a class="chapter-link" href="#production">进入内容生产逻辑 →</a>
+  <section class="chapter-bridge-opener" id="chapter-one-end">
+    <span class="bridge-index">02</span><p>这么多故事，究竟是如何被生产出来的？</p><a class="chapter-link" href="#production">继续阅读内容生产 →</a>
   </section>`
 }
 
