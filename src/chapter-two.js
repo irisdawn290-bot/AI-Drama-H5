@@ -47,11 +47,17 @@ function selectGroup(key, title) {
 export function chapterTwo(survey) {
   const percent = count => Math.round(count / 28 * 100)
   return `
-  <section class="news-divider wine chapter-two-intro" id="production">
-    <p class="news-kicker">02 内容生产逻辑</p>
-    <h2>一部 AI 漫剧，<em>是怎样诞生的？</em></h2>
-    <p>从一本网络小说，到一部刷屏的 AI 漫剧。</p>
-    <p>从内容来源、技术生产到效率变化，再到利益分配与行业竞争，沿着一部作品的生产路径展开。</p>
+  <section class="news-divider editorial-opener opener-two chapter-two-intro" id="production">
+    <p class="news-kicker">02 / 内容生产 <span>FROM TEXT TO SCREEN</span></p><span class="opener-index" aria-hidden="true">02</span>
+    <div class="opener-heading"><h2>一部 AI 漫剧，<br>是怎样诞生的？</h2><p>从一本网络小说，到一部 AI 漫剧。</p><small>内容来源 → 技术生产 → 效率变化 → 利益分配 → 行业竞争</small></div>
+    <figure class="opener-visual production-collage" aria-label="小说文本到漫剧画面的流程拼贴示意">
+      <div class="collage-manuscript"><span>01 / IP SOURCE</span><b>人物关系</b><i></i><i></i><b>情节节点</b><i></i><i></i><i></i><small>流程示意 · 非真实小说原文</small></div>
+      <img src="./assets/drama-posters/poster-08.jpg" alt="虚构 AI 漫剧人物视觉示意">
+      <img src="./assets/drama-posters/poster-17.jpg" alt="虚构 AI 漫剧场景视觉示意">
+      <img src="./assets/drama-posters/poster-22.jpg" alt="虚构 AI 漫剧成片封面示意">
+      <figcaption>原创示意素材 · 虚构 AI 漫剧封面，不对应真实作品</figcaption>
+    </figure>
+    <div class="opener-marginalia"><span>EDITOR’S NOTE</span><b>故事不是按下生成键就会自动完成。</b><i>改编 · 生成 · 筛选 · 后期</i></div>
   </section>
   <section class="news-panel ivory chapter-two" id="ip-source">
     <div class="chapter-two-inner">
@@ -198,3 +204,4 @@ export function bindChapterTwo() {
   }
   controls.forEach(b => b.addEventListener('click', () => category(b.dataset.category)))
 }
+
