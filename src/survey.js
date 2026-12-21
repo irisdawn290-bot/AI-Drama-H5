@@ -86,8 +86,10 @@ export function newsMarkup() {
   ${chapterTwo(SURVEY.production)}
   ${chapterThree(chart, timeTool)}
   <section class="report-sources ivory" id="sources"><p class="news-kicker">资料来源</p><h2>资料来源与调查说明</h2>
-    <p>本次项目组调查共收集28份问卷，受访者主要来自上海。第1题有5人表示未观看过红果AI漫剧，第3题和第5题仍有28人作答，相关结果保留原始统计口径。各题按原始统计口径呈现，多选题各项比例之和可超过100%。</p>
-    <p>问卷属于小样本探索性调查，仅为新闻报道提供补充观察，不能代表全国用户或整个行业。文中问卷比例四舍五入至整数，单选题各项合计可能因舍入略有差异。</p>
+    <details class="survey-method"><summary>调查方法与数据说明</summary>
+    <p>本次项目组调查共收集28份问卷，受访者主要来自上海。第1题有5人表示未观看过红果AI漫剧，第3题和第5题仍有28人作答，相关结果保留原始统计口径。</p>
+    <p>问卷属于小样本探索性调查，仅为新闻报道提供补充观察，不能代表全国用户或整个行业。文中问卷比例四舍五入至整数，单选题各项合计可能因舍入略有差异。</p></details>
+    <p>各题按原始统计口径呈现，多选题各项比例之和可超过100%。</p>
     <ul><li><a href="https://www.thepaper.cn/newsDetail_forward_32923222" target="_blank" rel="noopener noreferrer">澎湃新闻《素人、明星遭 AI 短剧频繁“盗脸”，如何维权和规范？》</a></li>
     <li><a href="https://www.thepaper.cn/newsDetail_forward_32893995" target="_blank" rel="noopener noreferrer">红果短剧《桃花簪》处理声明</a></li>
     <li><a href="https://www.thepaper.cn/newsDetail_forward_34599499" target="_blank" rel="noopener noreferrer">澎湃号《丑狐》破亿 一人短剧的喜与忧</a></li>
