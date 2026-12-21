@@ -68,59 +68,82 @@ function focusCover(index) {
   })
 }
 focusCover(0)
-let start = null
-let moved = false
-let angle = 0
-wall?.addEventListener('pointerdown', event => {
-  start = event.clientX
-  moved = false
-})
-wall?.addEventListener('pointermove', event => {
-  if (start === null) {
-    if (event.pointerType === 'mouse') {
-      const rect = wall.getBoundingClientRect()
-      const nx = (event.clientX - rect.left) / rect.width - .5
-      const ny = (event.clientY - rect.top) / rect.height - .5
-      wall.style.setProperty('--view-y', (-nx * 5) + 'deg')
-      wall.style.setProperty('--view-x', (ny * 3) + 'deg')
-    }
-    return
-  }
-  const delta = event.clientX - start
-  if (Math.abs(delta) < 12) return
-  moved = true
-  wall.setPointerCapture?.(event.pointerId)
-  wall.style.setProperty('--view-y', Math.max(-25, Math.min(25, angle + delta * .12)) + 'deg')
-  wall.style.setProperty('--view-x', Math.max(-5, Math.min(5, -delta * .025)) + 'deg')
-})
-function finishDrag(event) {
-  if (start === null) return
-  if (moved) {
-    const delta = event.clientX - start
-    angle = Math.max(-25, Math.min(25, angle + delta * .12))
-    if (Math.abs(delta) > 25) focusCover(active + (delta < 0 ? 1 : -1))
-    wall.style.setProperty('--view-x', '0deg')
-  }
-  start = null
-}
-wall?.addEventListener('pointerup', finishDrag)
-wall?.addEventListener('pointercancel', finishDrag)
-wall?.addEventListener('pointerleave', () => { if (start === null) { wall.style.setProperty('--view-y', '0deg'); wall.style.setProperty('--view-x', '0deg') } })
 covers.forEach((cover, index) => cover.addEventListener('click', () => {
-  if (!moved) {
-    focusCover(index)
-    if (posterDialog) {
-      const image = posterDialog.querySelector('img')
-      image.src = new URL(cover.dataset.posterSrc, window.location.href).href
-      image.alt = '虚构 AI 漫剧封面：' + cover.querySelector('strong').textContent
-      posterDialog.querySelector('h2').textContent = cover.querySelector('strong').textContent
-      posterDialog.querySelector('.poster-dialog-genre').textContent = cover.querySelector('i').textContent
-      posterDialog.showModal()
-    }
+  focusCover(index)
+  if (posterDialog) {
+    const image = posterDialog.querySelector('img')
+    image.src = new URL(cover.dataset.posterSrc, window.location.href).href
+    image.alt = '虚构 AI 漫剧封面：' + cover.querySelector('strong').textContent
+    posterDialog.querySelector('h2').textContent = cover.querySelector('strong').textContent
+    posterDialog.querySelector('.poster-dialog-genre').textContent = cover.querySelector('i').textContent
+    posterDialog.showModal()
   }
-  moved = false
 }))
 posterDialog?.addEventListener('click', event => { if (event.target === posterDialog) posterDialog.close() })
+
+// The phone is a self-contained, fictional short-drama feed. Wheel and touch
+// gestures are consumed inside the phone so they cannot scroll the article.
+const feed = document.querySelector('#heroFeed')
+const feedViewport = document.querySelector('#feedViewport')
+const feedScenes = [...document.querySelectorAll('[data-feed-scene]')]
+const feedProgress = document.querySelector('#feedProgress')
+const feedEpisode = document.querySelector('#feedEpisode')
+const feedTitle = document.querySelector('#feedTitle')
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+let feedIndex = 0
+let feedStart = 0
+let feedFrame = 0
+let touchStart = null
+let wheelLock = 0
+function animateFeed(now) {
+  const progress = Math.min(1, (now - feedStart) / 7600)
+  if (feedProgress) feedProgress.style.transform = 'scaleX(' + progress + ')'
+  if (progress >= 1) { showFeed(feedIndex + 1); return }
+  feedFrame = requestAnimationFrame(animateFeed)
+}
+function showFeed(index) {
+  if (!feedScenes.length) return
+  feedIndex = (index + feedScenes.length) % feedScenes.length
+  feedScenes.forEach((scene, i) => {
+    const current = i === feedIndex
+    scene.classList.toggle('is-current', current)
+    scene.setAttribute('aria-hidden', String(!current))
+  })
+  if (feedEpisode) feedEpisode.textContent = String(feedIndex + 1).padStart(2, '0') + ' / ' + String(feedScenes.length).padStart(2, '0')
+  if (feedTitle) feedTitle.textContent = feedScenes[feedIndex].querySelector('strong')?.textContent || ''
+  cancelAnimationFrame(feedFrame)
+  if (feedProgress) feedProgress.style.transform = 'scaleX(0)'
+  if (!reducedMotion) {
+    feedStart = performance.now()
+    feedFrame = requestAnimationFrame(animateFeed)
+  }
+}
+document.querySelector('#feedNext')?.addEventListener('click', () => showFeed(feedIndex + 1))
+document.querySelector('#feedPrev')?.addEventListener('click', () => showFeed(feedIndex - 1))
+feed?.addEventListener('keydown', event => {
+  if (event.key === 'ArrowDown' || event.key === 'ArrowRight') { event.preventDefault(); showFeed(feedIndex + 1) }
+  if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') { event.preventDefault(); showFeed(feedIndex - 1) }
+})
+feed?.addEventListener('wheel', event => {
+  event.preventDefault()
+  if (Math.abs(event.deltaY) < 20 || performance.now() < wheelLock) return
+  wheelLock = performance.now() + 520
+  showFeed(feedIndex + (event.deltaY > 0 ? 1 : -1))
+}, { passive: false })
+feedViewport?.addEventListener('pointerdown', event => {
+  if (event.target.closest('button')) return
+  touchStart = { y: event.clientY, x: event.clientX }
+  feedViewport.setPointerCapture?.(event.pointerId)
+})
+feedViewport?.addEventListener('pointerup', event => {
+  if (!touchStart) return
+  const dy = event.clientY - touchStart.y
+  const dx = event.clientX - touchStart.x
+  if (Math.abs(dy) > 35 && Math.abs(dy) > Math.abs(dx)) showFeed(feedIndex + (dy < 0 ? 1 : -1))
+  touchStart = null
+})
+feedViewport?.addEventListener('pointercancel', () => { touchStart = null })
+showFeed(0)
 
 const journey = document.querySelector('#startJourney')
 journey?.addEventListener('click', event => {
