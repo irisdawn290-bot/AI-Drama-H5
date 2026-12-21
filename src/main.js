@@ -177,43 +177,76 @@ days?.addEventListener('input', updateTime)
 updateTime()
 
 const editorialOpeners = [...document.querySelectorAll('.editorial-opener')]
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.documentElement.classList.add('art-director-motion')
-  const openerObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) { entry.target.classList.add('is-entered'); openerObserver.unobserve(entry.target) }
-  }), { threshold: .18 })
-  editorialOpeners.forEach(section => openerObserver.observe(section))
-} else editorialOpeners.forEach(section => section.classList.add('is-entered'))
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)')
+try {
+  if ('IntersectionObserver' in window && !motionPreference.matches) {
+    document.documentElement.classList.add('art-director-motion')
+    const openerObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-entered'); openerObserver.unobserve(entry.target) }
+    }), { threshold: .08, rootMargin: '0px 0px -4% 0px' })
+    editorialOpeners.forEach(section => openerObserver.observe(section))
+  } else editorialOpeners.forEach(section => section.classList.add('is-entered'))
+} catch (_) { editorialOpeners.forEach(section => section.classList.add('is-entered')) }
 
-// One-time reveals add rhythm without making content depend on repeated scroll callbacks.
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const revealItems = document.querySelectorAll('.news-copy h2, .news-copy > p:not(.news-kicker), .industry-figures, .survey-chart, .chapter-two .scene-lab, .chapter-two .efficiency-tool, .chapter-two .industry-layout, .comparison-table')
-  const animateFigures = root => root.querySelectorAll('.industry-number strong, .industry-compare strong, .market-metrics strong, .ip-stat strong').forEach(node => {
-    const match = node.textContent.trim().match(/^([\d,.]+)(.*)$/)
-    if (!match || node.dataset.counted) return
+// Reveal individual editorial elements as they enter the actual viewport. A low
+// threshold works for tall blocks on narrow phones, without locking page scroll.
+const revealSelector = [
+  '.editorial-opener .news-kicker', '.opener-heading h2', '.opener-heading > p', '.opener-heading > small', '.opener-visual',
+  '.news-copy h2', '.news-copy > p:not(.news-kicker)', '.news-copy .key-figures', '.news-copy .chapter-source', '.news-copy .survey-source',
+  '.industry-figures', '.chapter-chart', '.survey-chart', '.chapter-bridge', '.chapter-two-inner > .news-kicker',
+  '.chapter-two-inner > h2', '.chapter-two-prose > *', '.chapter-two .ip-stat', '.chapter-two .production-explorer',
+  '.chapter-two .scene-lab', '.chapter-two .efficiency-tool', '.chapter-two .industry-layout', '.chapter-two .comparison-table',
+  '.chapter-two .market-stat', '.chapter-two .survey-support', '.chapter-two .chapter-transition', '.chapter-two .chapter-next',
+  '.three-block > h3', '.three-block > p:not(.three-source):not(.three-note)', '.three-block > .three-source',
+  '.three-block > .three-note', '.three-evidence', '.three-explorer', '.time-ring-tool', '.case-compare', '.three-quote',
+  '.report-sources > *', '[data-finale-reveal]'
+].join(',')
+const revealItems = [...document.querySelectorAll(revealSelector)]
+const counterSelector = [
+  '.industry-number strong', '.industry-compare strong', '.market-metrics strong', '.ip-stat strong', '.key-figures strong',
+  '.survey-chart .chart-row b', '.chapter-chart [data-option] strong'
+].join(',')
+function animateFigures(root) {
+  const candidates = root.matches?.(counterSelector) ? [root, ...root.querySelectorAll(counterSelector)] : [...root.querySelectorAll(counterSelector)]
+  candidates.forEach(node => {
+    if (node.dataset.counted) return
+    const original = node.textContent.trim()
+    const match = original.match(/^(.*?)([\d,]+(?:\.\d+)?)(.*)$/)
+    if (!match) return
     node.dataset.counted = 'true'
-    const finalValue = Number(match[1].replace(/,/g, ''))
-    const suffix = match[2]
+    const [, prefix, rawNumber, suffix] = match
+    const finalValue = Number(rawNumber.replace(/,/g, ''))
+    const decimals = (rawNumber.split('.')[1] || '').length
+    const width = node.getBoundingClientRect().width
+    if (width > 0) { node.style.display = 'inline-block'; node.style.minWidth = width + 'px'; node.style.fontVariantNumeric = 'tabular-nums' }
     const startTime = performance.now()
-    const duration = 620
+    const duration = 950
     const tick = now => {
       const p = Math.min(1, (now - startTime) / duration)
       const eased = 1 - Math.pow(1 - p, 3)
-      const value = finalValue * eased
-      const decimals = /\.\d/.test(match[1]) ? 1 : 0
-      node.textContent = value.toFixed(decimals) + suffix
+      node.textContent = prefix + (finalValue * eased).toFixed(decimals) + suffix
       if (p < 1) requestAnimationFrame(tick)
-      else node.textContent = match[1] + suffix
+      else node.textContent = original
     }
     requestAnimationFrame(tick)
   })
-  const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) { entry.target.classList.add('scroll-revealed'); animateFigures(entry.target); revealObserver.unobserve(entry.target) }
-  }), { threshold: .12, rootMargin: '0px 0px -5% 0px' })
-  revealItems.forEach((element, index) => {
-    element.style.setProperty('--reveal-delay', Math.min(index % 4, 3) * 70 + 'ms')
-    element.classList.add('scroll-reveal')
-    revealObserver.observe(element)
-  })
-} else document.querySelectorAll('.scroll-reveal').forEach(element => element.classList.add('scroll-revealed'))
+}
+if (motionPreference.matches) {
+  revealItems.forEach(element => element.classList.add('scroll-revealed'))
+} else if ('IntersectionObserver' in window) {
+  try {
+    const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('scroll-revealed')
+        animateFigures(entry.target)
+        revealObserver.unobserve(entry.target)
+      }
+    }), { threshold: .08, rootMargin: '0px 0px -4% 0px' })
+    revealItems.forEach((element, index) => {
+      element.style.setProperty('--reveal-delay', Math.min(index % 4, 3) * 90 + 'ms')
+      element.classList.add('scroll-reveal')
+      revealObserver.observe(element)
+    })
+  } catch (_) { revealItems.forEach(element => element.classList.add('scroll-revealed')) }
+} else revealItems.forEach(element => element.classList.add('scroll-revealed'))
 
