@@ -224,17 +224,23 @@ export function bindChapterThree() {
   })
   updateLife()
   const ring = document.querySelector('#lifeRing')
-  if (ring && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const ringObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { ring.classList.add('is-visible'); ringObserver.disconnect() }
-    }), { threshold: .25 })
-    ringObserver.observe(ring)
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (ring && 'IntersectionObserver' in window && !reduceMotion) {
+    try {
+      const ringObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { ring.classList.add('is-visible'); ringObserver.disconnect() }
+      }), { threshold: .06, rootMargin: '0px 0px -4% 0px' })
+      ringObserver.observe(ring)
+    } catch (_) { ring.classList.add('is-visible') }
   } else ring?.classList.add('is-visible')
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add('is-seen'); observer.unobserve(entry.target) }
-    }), { threshold: .01 })
-    document.querySelectorAll('[data-finale-reveal], .three-block').forEach(el => { el.classList.add('will-reveal'); observer.observe(el) })
-  }
+  const revealTargets = [...document.querySelectorAll('[data-finale-reveal], .three-block')]
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    try {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-seen'); observer.unobserve(entry.target) }
+      }), { threshold: .06, rootMargin: '0px 0px -4% 0px' })
+      revealTargets.forEach(el => { el.classList.add('will-reveal'); observer.observe(el) })
+    } catch (_) { revealTargets.forEach(el => el.classList.add('is-seen')) }
+  } else revealTargets.forEach(el => el.classList.add('is-seen'))
 }
 
