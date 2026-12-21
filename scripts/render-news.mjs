@@ -21,6 +21,22 @@ const html = `<!doctype html>
 <meta name="theme-color" content="#F4F1EA">
 <meta name="description" content="谁在制造我们的快乐？AI 漫剧热潮背后的流量、创作与注意力">
 <title>谁在制造我们的快乐？｜AI 漫剧观察</title>
+<script>
+(() => {
+  try {
+    const navigation = performance.getEntriesByType('navigation')[0]
+    // A stale section fragment can be carried into a fresh shared-link visit.
+    // Clear it only for a new navigation; reloads and browser back/forward keep
+    // their native reading-position restoration.
+    if (navigation?.type === 'navigate' && location.hash && matchMedia('(max-width: 760px)').matches) {
+      const cleanUrl = new URL(location.href)
+      cleanUrl.hash = ''
+      history.replaceState(history.state, '', cleanUrl)
+      window.scrollTo(0, 0)
+    }
+  } catch (_) { /* keep the browser's native navigation behavior */ }
+})()
+</script>
 <link rel="stylesheet" href="./src/styles.css">
 <link rel="stylesheet" href="./src/hero.css">
 <link rel="stylesheet" href="./src/survey.css">
