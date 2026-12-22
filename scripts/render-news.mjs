@@ -73,7 +73,19 @@ const html = `<!doctype html>
 <svg class="hero-loop" viewBox="0 0 240 110" aria-hidden="true"><path d="M12 80 C42 18 101 11 126 45 C151 80 72 103 78 65 C84 29 181 30 222 15"/></svg>
 </div></div>
 </section><dialog class="poster-dialog" id="posterDialog" aria-label="虚构漫剧封面预览"><form method="dialog"><button class="poster-dialog-close" aria-label="关闭封面预览">×</button></form><img alt=""><div><p class="poster-dialog-label">原创示意素材 · 虚构作品</p><h2></h2><p class="poster-dialog-genre"></p></div></dialog>${newsMarkup()}</main>
-<footer class="footer"><span>AI 漫剧观察</span><a href="#opening">回到开头 ↑</a></footer>
+<footer class="footer">
+<section class="production-team" aria-labelledby="productionTeamTitle">
+  <p class="production-team-kicker">CREDITS · 制作名单</p>
+  <h2 id="productionTeamTitle">制作团队</h2>
+  <div class="production-team-grid">
+    <article class="team-member"><h3>李乐彦 <span>组长</span></h3><p>统筹策划 · 问卷设计 · 新闻撰写</p></article>
+    <article class="team-member"><h3>王紫苓</h3><p>内容策划 · 问卷设计 · 新闻撰写</p></article>
+    <article class="team-member"><h3>许宏佳</h3><p>AI 辅助开发 · H5 交互制作</p></article>
+    <article class="team-member"><h3>张雅彤</h3><p>AI 辅助开发 · H5 交互制作</p></article>
+  </div>
+</section>
+<div class="footer-bottom"><span>AI 漫剧观察</span><a href="#opening">回到开头 ↑</a></div>
+</footer>
 <script type="module" src="./src/main.js"></script></body></html>`
 
 await writeFile(new URL('../index.html', import.meta.url), html, 'utf8')
